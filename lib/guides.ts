@@ -1398,9 +1398,9 @@ export function getGuideBySlug(slug: string) {
 
 export function getFeaturedGuides(limit = 4) {
   const featuredSlugs = [
+    "ai-agent-what-is-and-how-to-use",
     "chatgpt-for-word-how-to-use",
     "chatgpt-plugin-install-failed",
-    "chatgpt-plugins-install-and-use",
     "ai-one-person-company-start-guide",
   ];
   const featured = featuredSlugs
