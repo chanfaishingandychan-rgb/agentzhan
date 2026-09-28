@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 
 import { getAllCollections } from "@/lib/collections";
+import { getAgentMarketplaceSnapshot } from "@/lib/agent-marketplace";
 import { exampleCases } from "@/lib/examples";
 import { getAllGuides } from "@/lib/guides";
 import { industries } from "@/lib/industries";
@@ -82,6 +83,29 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     changeFrequency: "monthly" as const,
     priority: 0.82,
   }));
+  const agentSnapshot = await getAgentMarketplaceSnapshot("all");
+  const agentProductEntries = agentSnapshot.source === "supabase"
+    ? agentSnapshot.products.flatMap((product) => [
+        {
+          url: `${siteConfig.url}/agents/${product.slug}`,
+          lastModified: product.publishedAt,
+          changeFrequency: "weekly" as const,
+          priority: 0.82,
+        },
+        {
+          url: `${siteConfig.url}/zh-hk/agents/${product.slug}`,
+          lastModified: product.publishedAt,
+          changeFrequency: "weekly" as const,
+          priority: 0.76,
+        },
+        {
+          url: `${siteConfig.url}/zh-cn/agents/${product.slug}`,
+          lastModified: product.publishedAt,
+          changeFrequency: "weekly" as const,
+          priority: 0.76,
+        },
+      ])
+    : [];
 
   return [
     {
@@ -120,6 +144,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "daily",
       priority: 0.86,
     },
+    ...agentProductEntries,
     {
       url: `${siteConfig.url}/examples`,
       lastModified: new Date().toISOString(),
