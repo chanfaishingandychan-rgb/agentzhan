@@ -144,6 +144,24 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "daily",
       priority: 0.86,
     },
+    {
+      url: `${siteConfig.url}/agents/submit`,
+      lastModified: new Date().toISOString(),
+      changeFrequency: "monthly",
+      priority: 0.78,
+    },
+    {
+      url: `${siteConfig.url}/zh-hk/agents/submit`,
+      lastModified: new Date().toISOString(),
+      changeFrequency: "monthly",
+      priority: 0.74,
+    },
+    {
+      url: `${siteConfig.url}/zh-cn/agents/submit`,
+      lastModified: new Date().toISOString(),
+      changeFrequency: "monthly",
+      priority: 0.74,
+    },
     ...agentProductEntries,
     {
       url: `${siteConfig.url}/examples`,
