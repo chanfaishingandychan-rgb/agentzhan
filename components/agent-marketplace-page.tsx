@@ -184,9 +184,14 @@ export async function AgentMarketplacePage({ locale, searchParams }: { locale: A
                 <h3 className="text-lg font-semibold text-neutral-950">{search || category ? messages.noResults : messages.emptyBoardTitle}</h3>
                 {!search && !category ? <p className="mx-auto mt-2 max-w-xl text-sm leading-6 text-neutral-600">{messages.emptyBoardDescription}</p> : null}
                 {!search && !category ? (
-                  <Link href={submitPath} className="mt-5 inline-flex h-10 items-center gap-2 rounded-lg bg-neutral-950 px-4 text-sm font-semibold text-white hover:bg-neutral-800">
-                    {messages.submit}<ArrowRight aria-hidden="true" className="h-4 w-4" />
-                  </Link>
+                  <div className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-3">
+                    <Link href={submitPath} className="inline-flex h-10 items-center gap-2 rounded-lg bg-neutral-950 px-4 text-sm font-semibold text-white hover:bg-neutral-800">
+                      {messages.submit}<ArrowRight aria-hidden="true" className="h-4 w-4" />
+                    </Link>
+                    <Link href="/guides/ai-agent-what-is-and-how-to-use" className="inline-flex items-center gap-1 text-sm font-semibold text-neutral-700 underline decoration-neutral-300 underline-offset-4 hover:text-emerald-700">
+                      {messages.learnAgentGuide}<ArrowRight aria-hidden="true" className="h-4 w-4" />
+                    </Link>
+                  </div>
                 ) : null}
               </div>
             )}
