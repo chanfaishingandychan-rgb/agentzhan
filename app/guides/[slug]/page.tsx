@@ -79,61 +79,73 @@ export default async function GuidePage({ params }: GuidePageProps) {
   };
 
   return (
-    <main className="bg-[#fbfaf8]">
+    <main className="bg-white text-neutral-950">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
 
-      <section className="border-b border-slate-200 bg-white">
+      <section className="border-b border-neutral-200">
         <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
-          <div className="mb-6 flex flex-wrap items-center gap-2 text-sm text-slate-500">
-            <Link href="/" className="text-violet-600 transition hover:text-violet-700">首页</Link>
+          <div className="mb-8 flex flex-wrap items-center gap-2 text-sm text-neutral-500">
+            <Link href="/" className="transition hover:text-emerald-700">首页</Link>
             <span>/</span>
-            <Link href="/guides" className="text-violet-600 transition hover:text-violet-700">AI教程</Link>
+            <Link href="/guides" className="transition hover:text-emerald-700">AI教程</Link>
             <span>/</span>
-            <span className="text-slate-400">{guide.shortTitle}</span>
+            <span className="text-neutral-700">{guide.shortTitle}</span>
           </div>
-          <div className="flex flex-wrap gap-2">
-            <span className="rounded-full bg-violet-50 px-3 py-1 text-xs font-semibold text-violet-700">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
+            <span className="font-semibold text-emerald-700">
               {guide.category}
             </span>
-            <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-500">
+            <span className="text-neutral-500">
               {guide.readingTime}
             </span>
-            <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-500">
+            <span className="text-neutral-500">
               {guide.audience}
             </span>
           </div>
-          <h1 className="mt-5 max-w-4xl text-3xl font-extrabold tracking-tight text-slate-950 sm:text-5xl">
+          <h1 className="mt-5 max-w-4xl text-3xl font-semibold leading-tight sm:text-5xl">
             {guide.title}
           </h1>
-          <p className="mt-5 max-w-3xl text-base leading-8 text-slate-600 sm:text-lg">{guide.description}</p>
-          <div className="mt-6 rounded-3xl border border-violet-100 bg-violet-50/70 p-5">
-            <div className="text-sm font-bold text-violet-700">看完后你会得到</div>
-            <p className="mt-2 text-base leading-8 text-slate-700">{guide.outcome}</p>
+          <p className="mt-5 max-w-3xl text-base leading-8 text-neutral-600 sm:text-lg">{guide.description}</p>
+          <div className="mt-8 max-w-3xl border-l-2 border-emerald-600 pl-5">
+            <div className="text-sm font-semibold text-emerald-800">读完可以做到</div>
+            <p className="mt-1 text-base leading-8 text-neutral-700">{guide.outcome}</p>
           </div>
         </div>
       </section>
 
-      <article className="mx-auto grid max-w-5xl gap-8 px-4 py-10 sm:px-6 lg:grid-cols-[minmax(0,1fr)_16rem] lg:px-8 lg:py-14">
+      <article className="mx-auto grid max-w-5xl gap-10 px-4 py-10 sm:px-6 lg:grid-cols-[minmax(0,1fr)_15rem] lg:gap-14 lg:px-8 lg:py-14">
         <div className="min-w-0">
-          <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-            <div className="space-y-5 text-[1.03rem] leading-9 text-slate-800">
+          <details className="mb-8 border-y border-neutral-200 py-4 lg:hidden">
+            <summary className="cursor-pointer text-sm font-semibold">本文目录</summary>
+            <ol className="mt-3 space-y-2">
+              {guide.steps.map((section, index) => (
+                <li key={section.title}>
+                  <a href={`#step-${index + 1}`} className="block py-1 text-sm leading-6 text-neutral-600 hover:text-emerald-700">
+                    {String(index + 1).padStart(2, "0")} {section.title}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </details>
+          <section className="border-b border-neutral-200 pb-10">
+            <div className="space-y-5 text-[1.03rem] leading-9 text-neutral-800">
               {guide.intro.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
             </div>
           </section>
 
-          <section className="mt-8 space-y-6">
+          <section className="divide-y divide-neutral-200">
             {guide.steps.map((section, index) => (
-              <section key={section.title} className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-                <div className="flex items-center gap-3">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-slate-950 text-sm font-black text-white">
-                    {index + 1}
+              <section id={`step-${index + 1}`} key={section.title} className="scroll-mt-24 py-9 sm:py-11">
+                <div className="flex items-start gap-4">
+                  <span className="pt-1 font-mono text-sm text-emerald-700">
+                    {String(index + 1).padStart(2, "0")}
                   </span>
-                  <h2 className="text-2xl font-bold tracking-tight text-slate-950">{section.title}</h2>
+                  <h2 className="text-xl font-semibold leading-snug sm:text-2xl">{section.title}</h2>
                 </div>
-                <div className="mt-5 space-y-4 text-base leading-8 text-slate-700">
+                <div className="mt-5 space-y-4 text-base leading-8 text-neutral-700">
                   {section.body.map((paragraph) => (
                     <p key={paragraph}>{paragraph}</p>
                   ))}
@@ -142,45 +154,45 @@ export default async function GuidePage({ params }: GuidePageProps) {
             ))}
           </section>
 
-          <section className="mt-8 rounded-3xl border border-violet-100 bg-gradient-to-br from-violet-50 via-white to-blue-50 p-6 shadow-sm sm:p-8">
+          <section className="mt-2 border-y border-neutral-200 bg-neutral-50 py-8 sm:px-6">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <h2 className="text-2xl font-bold tracking-tight text-slate-950">可直接复制的 Prompt</h2>
+              <h2 className="text-xl font-semibold sm:text-2xl">可直接复制的 Prompt</h2>
               <CopyButton text={guide.prompt} />
             </div>
-            <pre className="mt-5 whitespace-pre-wrap rounded-2xl border border-white bg-white p-5 text-sm leading-7 text-slate-700 shadow-sm">
+            <pre className="mt-5 whitespace-pre-wrap break-words rounded border border-neutral-200 bg-white p-5 text-sm leading-7 text-neutral-700">
               {guide.prompt}
             </pre>
           </section>
 
-          <section className="mt-8 grid gap-6 lg:grid-cols-2">
-            <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
-              <h2 className="text-2xl font-bold tracking-tight text-slate-950">发布前检查清单</h2>
-              <ul className="mt-5 space-y-3">
+          <section className="mt-10 grid gap-10 lg:grid-cols-2">
+            <div>
+              <h2 className="text-xl font-semibold sm:text-2xl">操作检查清单</h2>
+              <ul className="mt-5 divide-y divide-neutral-200 border-y border-neutral-200">
                 {guide.checklist.map((item) => (
-                  <li key={item} className="rounded-2xl border border-slate-100 bg-slate-50 p-4 text-sm leading-7 text-slate-700">
+                  <li key={item} className="py-3 text-sm leading-7 text-neutral-700">
                     {item}
                   </li>
                 ))}
               </ul>
             </div>
-            <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
-              <h2 className="text-2xl font-bold tracking-tight text-slate-950">常见问题</h2>
-              <div className="mt-5 space-y-4">
+            <div>
+              <h2 className="text-xl font-semibold sm:text-2xl">常见问题</h2>
+              <div className="mt-5 divide-y divide-neutral-200 border-y border-neutral-200">
                 {guide.faqs.map((item) => (
-                  <div key={item.question} className="rounded-2xl border border-slate-100 bg-slate-50 p-4">
-                    <h3 className="font-bold text-slate-950">{item.question}</h3>
-                    <p className="mt-2 text-sm leading-7 text-slate-600">{item.answer}</p>
+                  <div key={item.question} className="py-4">
+                    <h3 className="font-semibold">{item.question}</h3>
+                    <p className="mt-2 text-sm leading-7 text-neutral-600">{item.answer}</p>
                   </div>
                 ))}
               </div>
             </div>
           </section>
 
-          <section className="mt-8 rounded-[2rem] border border-slate-200 bg-slate-950 p-6 text-white shadow-[0_24px_80px_rgba(15,23,42,0.18)] sm:p-8">
+          <section className="mt-12 rounded bg-neutral-950 p-6 text-white sm:p-8">
             <div className="mx-auto max-w-2xl text-center">
-              <div className="text-sm font-semibold text-violet-200">免费领取</div>
-              <h2 className="mt-2 text-2xl font-bold tracking-tight">把教程变成可复制的工作包</h2>
-              <p className="mt-3 text-sm leading-7 text-slate-300">
+              <div className="text-sm font-semibold text-emerald-400">免费领取</div>
+              <h2 className="mt-2 text-2xl font-semibold">把教程变成可复制的工作包</h2>
+              <p className="mt-3 text-sm leading-7 text-neutral-300">
                 留下邮箱，选择你最想要的 AI 工作包。后续会优先发送 Prompt、模板和落地清单。
               </p>
             </div>
@@ -188,15 +200,28 @@ export default async function GuidePage({ params }: GuidePageProps) {
           </section>
         </div>
 
-        <aside className="h-fit space-y-5 lg:sticky lg:top-24">
-          <section className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
-            <h2 className="text-sm font-bold text-slate-950">站内相关资源</h2>
-            <div className="mt-4 space-y-2">
+        <aside className="h-fit space-y-7 lg:sticky lg:top-24">
+          <nav aria-label="本文目录" className="border-t border-neutral-900 pt-4">
+            <h2 className="text-sm font-semibold">本文目录</h2>
+            <ol className="mt-3 space-y-2">
+              {guide.steps.map((section, index) => (
+                <li key={section.title}>
+                  <a href={`#step-${index + 1}`} className="block text-sm leading-6 text-neutral-600 hover:text-emerald-700">
+                    {String(index + 1).padStart(2, "0")} {section.title}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+
+          <section className="border-t border-neutral-200 pt-4">
+            <h2 className="text-sm font-semibold">站内相关资源</h2>
+            <div className="mt-3 divide-y divide-neutral-200">
               {guide.related.map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="block rounded-2xl border border-slate-100 bg-slate-50 px-3 py-3 text-sm font-semibold text-slate-700 transition hover:border-violet-200 hover:bg-violet-50 hover:text-violet-700"
+                  className="block py-3 text-sm font-medium text-neutral-700 transition hover:text-emerald-700"
                 >
                   {item.title}
                 </Link>
@@ -204,14 +229,14 @@ export default async function GuidePage({ params }: GuidePageProps) {
             </div>
           </section>
 
-          <section className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
-            <h2 className="text-sm font-bold text-slate-950">继续阅读</h2>
-            <div className="mt-4 space-y-2">
+          <section className="border-t border-neutral-200 pt-4">
+            <h2 className="text-sm font-semibold">继续阅读</h2>
+            <div className="mt-3 divide-y divide-neutral-200">
               {relatedGuides.map((item) => (
                 <Link
                   key={item.slug}
                   href={`/guides/${item.slug}`}
-                  className="block rounded-2xl px-3 py-3 text-sm text-slate-600 transition hover:bg-slate-50 hover:text-violet-700"
+                  className="block py-3 text-sm text-neutral-600 transition hover:text-emerald-700"
                 >
                   {item.shortTitle}
                 </Link>
@@ -222,12 +247,12 @@ export default async function GuidePage({ params }: GuidePageProps) {
           <TrackedLink
             href={productCta.href}
             eventName="guide-product-cta"
-            className="block rounded-3xl border border-violet-200 bg-gradient-to-br from-violet-50 via-white to-blue-50 p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-violet-300"
+            className="block rounded border border-neutral-200 p-5 transition hover:border-emerald-600"
           >
-            <div className="text-sm font-semibold text-violet-700">{productCta.eyebrow}</div>
-            <div className="mt-2 text-lg font-bold text-slate-950">{productCta.title}</div>
-            <p className="mt-2 text-sm leading-6 text-slate-600">{productCta.description}</p>
-            <div className="mt-4 inline-flex rounded-full bg-slate-950 px-4 py-2 text-sm font-semibold text-white">
+            <div className="text-sm font-semibold text-emerald-700">{productCta.eyebrow}</div>
+            <div className="mt-2 text-lg font-semibold">{productCta.title}</div>
+            <p className="mt-2 text-sm leading-6 text-neutral-600">{productCta.description}</p>
+            <div className="mt-4 text-sm font-semibold text-neutral-950">
               {productCta.priceLabel}
             </div>
           </TrackedLink>
@@ -235,10 +260,10 @@ export default async function GuidePage({ params }: GuidePageProps) {
           <TrackedLink
             href="/consulting"
             eventName="guide-consulting-cta"
-            className="block rounded-3xl bg-slate-950 p-5 text-white shadow-[0_18px_56px_rgba(15,23,42,0.18)] transition hover:-translate-y-0.5"
+            className="block rounded bg-neutral-950 p-5 text-white transition hover:bg-neutral-800"
           >
-            <div className="text-sm font-semibold text-violet-200">需要落地到你的业务？</div>
-            <div className="mt-2 text-lg font-bold">找 Agent站 做 AI 咨询</div>
+            <div className="text-sm font-semibold text-emerald-400">需要落地到你的业务？</div>
+            <div className="mt-2 text-lg font-semibold">找 Agent站 做 AI 咨询</div>
             <div className="mt-4 text-sm font-semibold text-white">查看服务 →</div>
           </TrackedLink>
         </aside>
