@@ -1410,6 +1410,31 @@ export function getFeaturedGuides(limit = 4) {
   return featured.slice(0, limit);
 }
 
+const relatedGuideSlugs: Record<string, string[]> = {
+  "ai-agent-what-is-and-how-to-use": ["ai-workflow-for-small-business", "ai-one-person-company-start-guide", "chatgpt-beginner-workflow"],
+  "chatgpt-for-word-how-to-use": ["ai-office-daily-workflow", "chatgpt-beginner-workflow", "chatgpt-plugins-install-and-use"],
+  "chatgpt-plugins-install-and-use": ["chatgpt-plugin-install-failed", "chatgpt-connect-google-drive", "chatgpt-for-word-how-to-use"],
+  "chatgpt-plugin-install-failed": ["chatgpt-plugins-install-and-use", "chatgpt-connect-google-drive", "chatgpt-for-word-how-to-use"],
+  "chatgpt-connect-google-drive": ["chatgpt-plugins-install-and-use", "chatgpt-plugin-install-failed", "ai-office-daily-workflow"],
+  "chatgpt-beginner-workflow": ["ai-office-daily-workflow", "chatgpt-for-word-how-to-use", "ai-agent-what-is-and-how-to-use"],
+  "deepseek-vs-chatgpt-how-to-choose": ["chatgpt-beginner-workflow", "ai-agent-what-is-and-how-to-use", "ai-office-daily-workflow"],
+  "ai-office-daily-workflow": ["chatgpt-for-word-how-to-use", "chatgpt-connect-google-drive", "ai-workflow-for-small-business"],
+  "xiaohongshu-ai-content-plan": ["short-video-ai-script-workflow", "ecommerce-ai-product-listing", "ai-one-person-company-start-guide"],
+  "ai-customer-service-knowledge-base": ["ecommerce-ai-product-listing", "ai-workflow-for-small-business", "ai-office-daily-workflow"],
+  "ecommerce-ai-product-listing": ["ai-customer-service-knowledge-base", "xiaohongshu-ai-content-plan", "short-video-ai-script-workflow"],
+  "short-video-ai-script-workflow": ["xiaohongshu-ai-content-plan", "ecommerce-ai-product-listing", "ai-one-person-company-start-guide"],
+  "ai-workflow-for-small-business": ["ai-agent-what-is-and-how-to-use", "ai-customer-service-knowledge-base", "ai-office-daily-workflow"],
+  "ai-novel-writing-with-chatgpt": ["chatgpt-beginner-workflow", "short-video-ai-script-workflow", "sell-ai-prompt-pack"],
+  "ai-personal-website-monetization": ["ai-one-person-company-start-guide", "sell-ai-prompt-pack", "xiaohongshu-ai-content-plan"],
+  "ai-one-person-company-start-guide": ["ai-personal-website-monetization", "sell-ai-prompt-pack", "ai-workflow-for-small-business"],
+  "sell-ai-prompt-pack": ["ai-personal-website-monetization", "ai-one-person-company-start-guide", "chatgpt-beginner-workflow"],
+};
+
 export function getRelatedGuides(currentSlug: string, limit = 3) {
-  return guides.filter((guide) => guide.slug !== currentSlug).slice(0, limit);
+  const curated = (relatedGuideSlugs[currentSlug] ?? [])
+    .map((slug) => getGuideBySlug(slug))
+    .filter((guide): guide is Guide => guide !== undefined && guide.slug !== currentSlug);
+  const remaining = guides.filter((guide) => guide.slug !== currentSlug && !curated.includes(guide));
+
+  return [...curated, ...remaining].slice(0, limit);
 }
