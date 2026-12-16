@@ -106,11 +106,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 1,
     },
     {
-      url: `${siteConfig.url}/search`,
-      changeFrequency: "weekly",
-      priority: 0.6,
-    },
-    {
       url: `${siteConfig.url}/start-here`,
       changeFrequency: "weekly",
       priority: 0.92,
