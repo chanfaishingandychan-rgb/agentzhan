@@ -28,7 +28,7 @@ const paths = [
     desc: "适合上班族、行政、运营和小团队。先用一件日常工作练习起稿与核对，再决定是否需要现成工具。",
     steps: [
       { title: "先看办公教程", href: "/guides/ai-office-daily-workflow" },
-      { title: "领取免费工作包", href: "/free-ai-pack" },
+      { title: "浏览免费 AI 资源", href: "/free-ai-pack" },
       { title: "了解办公 Skill", href: "/products/original-skills/ai-office-assistant-skill" },
     ],
   },
@@ -92,7 +92,7 @@ export default function StartHerePage() {
               选择一条路线 <ArrowRight aria-hidden="true" className="h-4 w-4" />
             </a>
             <Link href="/free-ai-pack" className="text-sm font-semibold underline decoration-neutral-300 underline-offset-4 hover:decoration-emerald-700">
-              先看免费 AI 工作包
+              先看免费 AI 资源
             </Link>
           </div>
         </div>

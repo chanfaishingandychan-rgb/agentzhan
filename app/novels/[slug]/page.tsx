@@ -122,14 +122,14 @@ export default async function NovelPage({ params }: NovelPageProps) {
               想用 AI 写小说、文案或工作内容？
             </h2>
             <p className="mt-3 text-sm leading-7 text-slate-600">
-              Agent站整理了免费的 AI 工作包，也有适合新手的教程和可下载 Prompt 包。读完故事后，可以顺手拿一套模板，试着把自己的想法变成作品或工作流程。
+              Agent站有公开的 AI 提示词和新手教程，也有可下载的付费 Prompt 包。读完故事后，可以先试用免费内容，把自己的想法变成作品或工作流程。
             </p>
             <div className="mt-5 flex flex-wrap gap-3">
               <Link
                 href="/free-ai-pack"
                 className="inline-flex h-11 items-center rounded-full bg-slate-950 px-6 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-violet-700"
               >
-                免费领取 AI 工作包
+                浏览免费 AI 资源
               </Link>
               <Link
                 href="/guides/ai-novel-writing-with-chatgpt"

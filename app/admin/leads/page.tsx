@@ -46,7 +46,7 @@ export default async function AdminLeadsPage() {
           <Badge variant="violet">Leads</Badge>
           <h1 className="mt-3 text-3xl font-bold tracking-tight text-slate-950">潜在客户</h1>
           <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-500">
-            查看免费领取表单提交记录，用来判断哪个内容入口和工作包最有变现机会。
+            查看工作包需求登记记录，用来了解访客来自哪个内容入口、对什么主题感兴趣。
           </p>
         </div>
       </div>

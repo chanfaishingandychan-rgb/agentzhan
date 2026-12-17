@@ -63,6 +63,6 @@ export async function POST(request: NextRequest) {
 
   return NextResponse.json({
     ok: true,
-    message: "领取成功。我们已记录你的邮箱。",
+    message: "需求已登记。我们已记录你的邮箱。",
   });
 }

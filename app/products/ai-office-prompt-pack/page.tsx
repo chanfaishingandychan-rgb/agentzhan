@@ -219,7 +219,7 @@ export default async function OfficePromptPackPage({ searchParams }: OfficePromp
             downloadHref={downloadHref}
           />
           <p className="mt-3 text-xs leading-6 text-slate-500">
-            付款前可以先领取免费工作包测试风格。付费包为可下载模板资料，不包含一对一代写服务。
+            付款前可以先浏览免费教程和提示词，确认内容风格是否适合。付费包为可下载模板资料，不包含一对一代写服务。
           </p>
         </aside>
       </section>

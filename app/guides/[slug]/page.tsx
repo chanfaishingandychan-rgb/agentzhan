@@ -190,10 +190,10 @@ export default async function GuidePage({ params }: GuidePageProps) {
 
           <section className="mt-12 rounded bg-neutral-950 p-6 text-white sm:p-8">
             <div className="mx-auto max-w-2xl text-center">
-              <div className="text-sm font-semibold text-emerald-400">免费领取</div>
-              <h2 className="mt-2 text-2xl font-semibold">把教程变成可复制的工作包</h2>
+              <div className="text-sm font-semibold text-emerald-400">登记需求</div>
+              <h2 className="mt-2 text-2xl font-semibold">你希望下一份工作包解决什么？</h2>
               <p className="mt-3 text-sm leading-7 text-neutral-300">
-                留下邮箱，选择你最想要的 AI 工作包。后续会优先发送 Prompt、模板和落地清单。
+                可登记你感兴趣的主题；目前不会即时寄送文件。你也可以直接浏览站内已公开的免费教程和提示词。
               </p>
             </div>
             <LeadCaptureForm source={`guide-${guide.slug}`} />

@@ -66,9 +66,9 @@ const featuredSkillSlugs = [
 const offers = [
   {
     icon: PackageOpen,
-    eyebrow: "免费领取",
-    title: "AI 新手工作包",
-    description: "先用一套可复制的模板完成真实任务，再决定是否需要进阶产品。",
+    eyebrow: "免费资源",
+    title: "AI 教程与提示词",
+    description: "不用留下邮箱，先浏览已公开的教程和提示词，再决定是否需要进阶产品。",
     href: "/free-ai-pack",
   },
   {
