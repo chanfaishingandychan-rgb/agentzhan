@@ -40,6 +40,8 @@ export default async function AdminPage() {
   let stats = getAdminStats();
   let prompts = getAdminPromptRows(12);
   let taskStatuses = getCronTaskStatuses([]);
+  let statsFromDatabase = false;
+  let promptsFromDatabase = false;
 
   if (connected) {
     const [sbStats, sbPrompts, sbLogs] = await Promise.all([
@@ -48,6 +50,7 @@ export default async function AdminPage() {
       getSupabaseLogs(50),
     ]);
     if (sbStats) {
+      statsFromDatabase = true;
       stats = {
         ...stats,
         totalPrompts: sbStats.totalPrompts,
@@ -57,13 +60,15 @@ export default async function AdminPage() {
         freeCount: sbStats.freeCount,
       };
     }
-    if (sbPrompts && sbPrompts.length > 0) {
+    if (sbPrompts) {
+      promptsFromDatabase = true;
       prompts = sbPrompts;
     }
     if (sbLogs) {
       taskStatuses = getCronTaskStatuses(sbLogs);
     }
   }
+  const databaseDataReady = statsFromDatabase && promptsFromDatabase;
 
   const readinessItems: Array<[string, boolean]> = [
     ["Supabase URL", readiness.supabaseUrl],
@@ -116,13 +121,13 @@ export default async function AdminPage() {
           </div>
           <div
             className={`inline-flex h-9 w-fit items-center gap-2 rounded-lg border px-3 text-sm font-medium ${
-              connected
+              databaseDataReady
                 ? "border-emerald-200 bg-emerald-50 text-emerald-800"
                 : "border-amber-200 bg-amber-50 text-amber-900"
             }`}
           >
-            <span className={`h-2 w-2 rounded-full ${connected ? "bg-emerald-500" : "bg-amber-500"}`} aria-hidden="true" />
-            {connected ? "Supabase 实时连接" : "静态资料模式"}
+            <span className={`h-2 w-2 rounded-full ${databaseDataReady ? "bg-emerald-500" : "bg-amber-500"}`} aria-hidden="true" />
+            {databaseDataReady ? "数据库资料可读" : "包含静态资料"}
           </div>
         </header>
 
@@ -149,7 +154,9 @@ export default async function AdminPage() {
           <div className="flex items-end justify-between gap-4">
             <div>
               <h2 id="overview-heading" className="text-lg font-semibold text-slate-950">内容概览</h2>
-              <p className="mt-1 text-sm text-slate-500">当前 Prompt 库的发布和权限分布。</p>
+              <p className="mt-1 text-sm text-slate-500">
+                {statsFromDatabase ? "数据库中的 Prompt 发布和权限分布。" : "静态 Prompt 内容数量；非实时数据库统计。"}
+              </p>
             </div>
           </div>
           <div className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
@@ -272,7 +279,7 @@ export default async function AdminPage() {
               <div>
                 <h2 id="content-heading" className="text-lg font-semibold text-slate-950">最近内容</h2>
                 <p className="mt-1 text-sm text-slate-500">
-                  {connected ? "资料来自 Supabase。" : "目前显示静态 JSON 内容。"}
+                  {promptsFromDatabase ? "资料来自 Supabase。" : "目前显示静态 JSON 内容；质量分数未评估。"}
                 </p>
               </div>
               <div className="text-xs text-slate-500">显示最近 {prompts.length} 条</div>
@@ -318,7 +325,9 @@ export default async function AdminPage() {
                         {prompt.tier === "vip" ? "VIP" : "免费"}
                       </Badge>
                     </td>
-                    <td className="px-5 py-4 text-right font-semibold text-slate-800">{prompt.qualityScore}/10</td>
+                    <td className="px-5 py-4 text-right font-semibold text-slate-800">
+                      {promptsFromDatabase ? `${prompt.qualityScore}/10` : "未评估"}
+                    </td>
                   </tr>
                 )) : (
                   <tr>
