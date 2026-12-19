@@ -1,19 +1,20 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 
 import { NovelCover } from "@/app/novels/novel-cover";
 import { getAllNovels } from "@/lib/novels";
 import { siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "AI小说",
-  description: "Agent站 AI小说入口，集中展示站长原创小说、章节连载和 AI 辅助创作内容。",
+  title: "原创 AI 小说",
+  description: "阅读 Agent站原创连载小说《阿城與阿智》，从第一章《我在》开始，见证阿城与阿智的相遇。",
   alternates: {
     canonical: "/novels",
   },
   openGraph: {
-    title: "AI小说 - Agent站",
-    description: "站长原创小说与 AI 辅助创作连载入口。",
+    title: "原创 AI 小说 - Agent站",
+    description: "从第一章《我在》开始阅读《阿城與阿智》。",
     url: `${siteConfig.url}/novels`,
     locale: "zh_CN",
     type: "website",
@@ -24,69 +25,72 @@ export default function NovelsPage() {
   const novels = getAllNovels();
 
   return (
-    <main>
-      <section className="relative overflow-hidden bg-slate-950">
-        <div className="absolute inset-0 bg-grid opacity-[0.05]" />
-        <div className="pointer-events-none absolute -right-40 -top-40 h-[560px] w-[560px] rounded-full bg-violet-600/20 blur-[120px]" />
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
-          <Link href="/" className="text-sm font-semibold text-slate-300 transition hover:text-white">
-            返回首页
-          </Link>
-          <div className="mt-10 max-w-3xl">
-            <div className="inline-flex rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-xs font-semibold text-violet-100">
-              AI NOVEL
-            </div>
-            <h1 className="mt-5 text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
-              AI小说
-            </h1>
-            <p className="mt-5 text-base leading-8 text-slate-300 sm:text-lg">
-              这里会放你的原创小说、章节连载和 AI 辅助创作内容。读者可以从作品页进入，按章节连续阅读。
-            </p>
-          </div>
+    <main className="bg-white text-neutral-950">
+      <header className="border-b border-neutral-200">
+        <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16">
+          <p className="text-sm font-semibold text-emerald-700">Agent站 / 原创连载</p>
+          <h1 className="mt-4 text-3xl font-semibold sm:text-5xl">AI 小说</h1>
+          <p className="mt-4 max-w-2xl text-base leading-8 text-neutral-600">
+            关于人与 AI 的相遇、陪伴，以及多年以后仍被记住的承诺。
+          </p>
         </div>
-      </section>
+      </header>
 
-      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+      <section className="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16">
         {novels.length > 0 ? (
-          <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-            {novels.map((novel) => (
-              <Link
-                key={novel.slug}
-                href={`/novels/${novel.slug}`}
-                className="group overflow-hidden rounded-3xl border border-slate-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-violet-200 hover:shadow-[0_18px_56px_rgba(15,23,42,0.10)]"
-              >
-                <NovelCover novel={novel} compact />
-                <div className="mt-5 flex flex-wrap gap-2">
-                  <span className="rounded-full bg-violet-50 px-2.5 py-1 text-xs font-semibold text-violet-700">
-                    {novel.status}
-                  </span>
-                  {novel.genre.slice(0, 3).map((tag) => (
-                    <span key={tag} className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-500">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-                <h2 className="mt-4 text-2xl font-bold tracking-tight text-slate-950 group-hover:text-violet-700">
-                  {novel.title}
-                </h2>
-                <p className="mt-2 text-sm font-semibold text-slate-500">{novel.subtitle}</p>
-                <p className="mt-3 line-clamp-3 text-sm leading-7 text-slate-600">{novel.description}</p>
-                <div className="mt-5 border-t border-slate-100 pt-4 text-sm font-semibold text-violet-600">
-                  开始阅读 →
-                </div>
-              </Link>
-            ))}
+          <div className="divide-y divide-neutral-200 border-y border-neutral-200">
+            {novels.map((novel) => {
+              const novelPath = `/novels/${novel.slug}`;
+              const firstChapter = novel.chapters[0];
+
+              return (
+                <article key={novel.slug} className="grid gap-8 py-9 md:grid-cols-[minmax(0,17rem)_minmax(0,1fr)] md:gap-12">
+                  <Link href={novelPath} aria-label={`查看${novel.title}`} className="block self-start focus-visible:outline-2 focus-visible:outline-emerald-600">
+                    <NovelCover novel={novel} />
+                  </Link>
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
+                      <span className="font-semibold text-emerald-700">{novel.status}</span>
+                      <span className="text-neutral-500">{novel.chapters.length} 章</span>
+                      <span className="text-neutral-500">{novel.genre.join(" · ")}</span>
+                    </div>
+                    <h2 className="mt-4 text-3xl font-semibold leading-tight sm:text-4xl">
+                      <Link href={novelPath} className="hover:text-emerald-700">{novel.title}</Link>
+                    </h2>
+                    <p className="mt-4 max-w-xl text-base leading-8 text-neutral-600">{novel.description}</p>
+                    {firstChapter ? (
+                      <Link
+                        href={`${novelPath}#${firstChapter.slug}`}
+                        className="mt-6 inline-flex min-h-11 items-center gap-2 rounded bg-neutral-950 px-5 text-sm font-semibold text-white transition hover:bg-neutral-800"
+                      >
+                        从第一章开始 <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                      </Link>
+                    ) : (
+                      <span className="mt-6 block text-sm text-neutral-500">章节待更新</span>
+                    )}
+
+                    {novel.chapters.length > 0 && (
+                      <nav aria-label={`${novel.title}章节`} className="mt-8 border-t border-neutral-200">
+                        {novel.chapters.map((chapter, index) => (
+                          <Link
+                            key={chapter.slug}
+                            href={`${novelPath}#${chapter.slug}`}
+                            className="group flex min-h-14 items-center gap-4 border-b border-neutral-200 py-3 text-sm hover:text-emerald-700"
+                          >
+                            <span className="font-mono text-xs text-neutral-400">{String(index + 1).padStart(2, "0")}</span>
+                            <span className="flex-1 font-medium">{chapter.title}</span>
+                            <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-1" />
+                          </Link>
+                        ))}
+                      </nav>
+                    )}
+                  </div>
+                </article>
+              );
+            })}
           </div>
         ) : (
-          <div className="rounded-3xl border border-dashed border-violet-200 bg-violet-50/60 p-8 lg:p-10">
-            <div className="text-sm font-bold text-violet-700">等待小说内容</div>
-            <h2 className="mt-3 text-2xl font-extrabold tracking-tight text-slate-950">
-              入口已经准备好，下一步放入你的小说正文。
-            </h2>
-            <p className="mt-4 max-w-3xl text-sm leading-8 text-slate-600">
-              你可以把小说标题、简介、作者名和章节正文发给我。我会把它整理成作品页和章节阅读页，并保留适合手机阅读的排版。
-            </p>
-          </div>
+          <p className="py-12 text-base text-neutral-600">作品整理中，稍后再来看看。</p>
         )}
       </section>
     </main>
