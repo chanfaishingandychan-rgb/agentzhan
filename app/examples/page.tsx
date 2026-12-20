@@ -7,7 +7,7 @@ import { siteConfig } from "@/lib/site";
 export const metadata: Metadata = {
   title: "AI Skill 示例中心 - Agent站",
   description:
-    "查看 AI 办公、内容引流和客服回复的真实输入输出示例，了解 Agent站 Skill 包买回去能产出什么。",
+    "查看 AI 办公、内容引流和客服回复的示范输入与参考输出，了解可复用的处理方法。",
   alternates: {
     canonical: `${siteConfig.url}/examples`,
   },
@@ -31,10 +31,10 @@ export default function ExamplesPage() {
             示例中心
           </div>
           <h1 className="mt-6 max-w-4xl text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
-            买 Skill 之前，先看它能产出什么
+            买 Skill 之前，先看处理方法
           </h1>
           <p className="mt-5 max-w-3xl text-base leading-8 text-slate-300 sm:text-lg">
-            这里用真实场景做前后对比：左边是普通人给 AI 的零散输入，右边是 Skill 流程整理后的结果。看懂结果，再决定要不要买。
+            以下是为教学编写的模拟资料与参考输出，不是客户项目或效果保证。对照输入、整理步骤和检查点，再判断是否适合自己的工作。
           </p>
         </div>
       </section>
@@ -44,6 +44,7 @@ export default function ExamplesPage() {
           {exampleCases.map((item) => (
             <article key={item.slug} className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
               <div className="border-b border-slate-200 p-6 sm:p-8">
+                <p className="text-xs font-semibold text-emerald-700">模拟场景 · 参考输出</p>
                 <div className="inline-flex rounded-full bg-violet-50 px-3 py-1 text-xs font-semibold text-violet-700">
                   {item.category}
                 </div>

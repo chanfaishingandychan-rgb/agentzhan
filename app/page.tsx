@@ -123,7 +123,7 @@ export default async function HomePage() {
             把 AI 用进真正的工作里。
           </p>
           <p className="mt-5 max-w-2xl text-base leading-7 text-neutral-700 sm:text-lg">
-            清楚的中文教程、真实案例与可直接使用的工作方案。
+            清楚的中文教程、输入输出示例与可直接使用的工作方案。
           </p>
           <div className="mt-6 flex flex-wrap items-center justify-center gap-x-7 gap-y-3 sm:mt-7">
               <TrackedLink
@@ -138,7 +138,7 @@ export default async function HomePage() {
                 eventName="hero-examples"
                 className="inline-flex items-center gap-1.5 text-base font-semibold text-neutral-800 transition-colors hover:text-neutral-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-700 focus-visible:ring-offset-4"
               >
-                查看真实案例 <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                查看操作示例 <ArrowRight aria-hidden="true" className="h-4 w-4" />
               </TrackedLink>
           </div>
         </div>
@@ -215,12 +215,12 @@ export default async function HomePage() {
           <SectionHeader
             eyebrow="02 · 案例与教程"
             title="先看结果，再学习方法"
-            description="案例展示输入怎样变成可交付结果；教程则把安装、判断和执行步骤逐一写清楚。"
+            description="示例展示输入和参考输出；教程则把安装、判断和执行步骤逐一写清楚。"
           />
           <div className="grid gap-14 lg:grid-cols-2 lg:gap-20">
             <div>
               <div className="mb-4 flex items-center justify-between border-b border-neutral-950 pb-3">
-                <h3 className="text-sm font-semibold text-neutral-950">真实前后对照</h3>
+                <h3 className="text-sm font-semibold text-neutral-950">输入输出示范</h3>
                 <Link href="/examples" className="text-xs font-semibold text-neutral-500 hover:text-emerald-700">全部案例</Link>
               </div>
               <div className="divide-y divide-neutral-200">

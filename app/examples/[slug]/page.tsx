@@ -73,6 +73,9 @@ export default async function ExampleDetailPage({ params }: ExampleDetailPagePro
           <p className="mt-5 max-w-3xl text-base leading-8 text-slate-600 sm:text-lg">
             {example.description}
           </p>
+          <p className="mt-4 max-w-3xl text-sm leading-7 text-slate-600">
+            本页使用为教学编写的模拟输入和参考输出，并非客户案例或实际效果保证。
+          </p>
         </div>
       </section>
 
@@ -98,7 +101,7 @@ export default async function ExampleDetailPage({ params }: ExampleDetailPagePro
           <div className="text-sm font-semibold text-violet-700">对应工具或服务</div>
           <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-950">{example.relatedSkillTitle}</h2>
           <p className="mt-3 text-sm leading-7 text-slate-600">
-            这个示例只展示其中一个用法。你可以参考资料范围、处理步骤和检查清单，把同一方法套到自己的真实场景里。
+            这个模拟示例只展示其中一个用法。你可以参考资料范围、处理步骤和检查清单，把同一方法套到自己的工作里，并自行核对结果。
           </p>
           <div className="mt-5 flex flex-wrap gap-3">
             <Link
