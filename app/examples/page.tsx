@@ -52,15 +52,15 @@ export default function ExamplesPage() {
                 <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600">{item.description}</p>
               </div>
               <div className="grid gap-0 lg:grid-cols-2">
-                <div className="border-b border-slate-200 p-6 sm:p-8 lg:border-b-0 lg:border-r">
+                <div className="min-w-0 border-b border-slate-200 p-6 sm:p-8 lg:border-b-0 lg:border-r">
                   <div className="text-sm font-bold text-slate-500">{item.beforeLabel}</div>
-                  <pre className="mt-4 whitespace-pre-wrap rounded-2xl border border-slate-200 bg-slate-50 p-5 text-sm leading-7 text-slate-700">
+                  <pre className="mt-4 whitespace-pre-wrap break-words rounded-2xl border border-slate-200 bg-slate-50 p-5 text-sm leading-7 text-slate-700">
                     {item.before}
                   </pre>
                 </div>
-                <div className="p-6 sm:p-8">
+                <div className="min-w-0 p-6 sm:p-8">
                   <div className="text-sm font-bold text-violet-700">{item.afterLabel}</div>
-                  <pre className="mt-4 whitespace-pre-wrap rounded-2xl border border-violet-100 bg-violet-50/70 p-5 text-sm leading-7 text-slate-800">
+                  <pre className="mt-4 whitespace-pre-wrap break-words rounded-2xl border border-violet-100 bg-violet-50/70 p-5 text-sm leading-7 text-slate-800">
                     {item.after}
                   </pre>
                 </div>

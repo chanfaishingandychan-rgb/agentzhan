@@ -7,6 +7,7 @@ export type ExampleCase = {
   before: string;
   afterLabel: string;
   after: string;
+  checks: string[];
   relatedSkillTitle: string;
   relatedSkillHref: string;
 };
@@ -24,6 +25,11 @@ export const exampleCases: ExampleCase[] = [
     afterLabel: "参考输出",
     after:
       "项目：客户网站改版\n报告周期：9 月 14 日至 9 月 20 日\n资料来源：0916 会议记录、项目进度表\n\n本周已完成：\n- 手机菜单已经完成，负责人：小林。\n\n进行中：\n- 首页文案正在修改，负责人：阿明。\n- 重点方向：突出免费资源，并让购买说明清楚解释下载码流程。\n\n未开始：\n- 付款 FAQ 尚未开始。\n\n待确认：\n- 付款 FAQ 的负责人没有写明，需要项目负责人补充。\n- 原始资料没有截止日期，不能判断任务是否延期。\n\n下周建议：\n1. 确认付款 FAQ 负责人和截止日期。\n2. 首页文案完成后，检查免费资源入口和下载码说明是否同时出现。\n3. 发布前用手机重新测试菜单和购买流程。",
+    checks: [
+      "逐项回到两份原始资料，确认状态、负责人和日期没有被改写。",
+      "将资料里没有写明的负责人和截止日期保留为待确认，不让 AI 猜测。",
+      "发送周报前请项目负责人确认变更，尤其是下周建议和对外承诺。",
+    ],
     relatedSkillTitle: "AI 插件安装服务",
     relatedSkillHref: "/products/ai-skill-install-service",
   },
@@ -38,6 +44,11 @@ export const exampleCases: ExampleCase[] = [
     afterLabel: "参考输出",
     after:
       "会议主题：新版页面优化\n\n已确定事项：\n1. 首页需要突出免费资源和 Skill 包。\n2. 客服/微信咨询入口需要更明显。\n3. 购买流程需补充下载码说明。\n4. FAQ 需要补充付款后如何下载。\n\n行动项：\n- 首页文案优化：阿明负责，下周三前完成。\n- 页面上线：小林负责，下周三前完成。\n- FAQ 与下载码说明：负责人待确认。\n\n风险提醒：付款后下载流程如果不清楚，会影响信任和成交。",
+    checks: [
+      "把每个行动项对回原始记录，确认负责人和截止日期没有错配。",
+      "原始记录没有交代的负责人，保留为待确认，不补写人名。",
+      "请参会者确认 AI 整理的决定与建议是否真的在会议上达成。",
+    ],
     relatedSkillTitle: "AI 办公助手 Skill",
     relatedSkillHref: "/products/original-skills/ai-office-assistant-skill",
   },
@@ -51,7 +62,12 @@ export const exampleCases: ExampleCase[] = [
       "账号方向：AI 新手教学。目标读者：上班族。选题：用 AI 写周报。想让读者收藏，并去领取免费 AI 工作包。语气自然，不要太夸张。",
     afterLabel: "参考输出",
     after:
-      "标题候选：\n1. 我用 AI 把周报时间从 1 小时压到 10 分钟\n2. 周五不想写周报？这个 AI 模板可以直接套\n3. 上班族一定要存的 AI 周报写法\n\n正文开头：\n以前每到周五，我最怕的不是开会，而是写周报。明明做了很多事，真正落到文字里又很散。\n\n正文结构：\n1. 先列事实，不要让 AI 编成果。\n2. 用模板分成完成事项、进行中、风险、下周计划。\n3. 最后让 AI 生成群内简版和正式汇报版。\n\n结尾：\n我把这个周报 Prompt 放进了免费 AI 工作包，需要的话可以去领取。",
+      "标题候选：\n1. 周报写不出来？先把这周做过的事列成四栏\n2. 周五写周报：用 AI 整理事实，但别让它编成果\n3. 我用四个问题整理一周工作，再交给 AI 起草\n\n正文开头：\n以前每到周五，我最怕的不是开会，而是写周报。明明做了很多事，真正落到文字里又很散。\n\n正文结构：\n1. 先列事实，不要让 AI 编成果。\n2. 用模板分成完成事项、进行中、风险、下周计划。\n3. 最后让 AI 生成群内简版和正式汇报版。\n\n结尾：\n可以先用站内公开的周报模板练习，再按自己的工作内容修改。",
+    checks: [
+      "核对标题是否与正文一致，不使用未经测量的节省时间或效果数字。",
+      "正文中的经历和工作成果必须来自发布者本人，不能把模拟经历当亲身故事。",
+      "发布前检查文末提到的资源是否真实公开且链接能打开。",
+    ],
     relatedSkillTitle: "短视频小红书内容工厂 Skill",
     relatedSkillHref: "/products/original-skills/social-content-factory-skill",
   },
@@ -66,6 +82,11 @@ export const exampleCases: ExampleCase[] = [
     afterLabel: "参考输出",
     after:
       "您好，抱歉让您等久了。我先帮您核对付款记录。\n\n这个产品目前是客服确认后发送下载码，不是系统自动即时发货。请您把付款截图或付款备注发我，我确认后会尽快把下载码发给您。\n\n如果您已经发过截图，也可以再提醒我一次付款时间，我会优先处理。感谢理解。",
+    checks: [
+      "先核对实际购买流程；若并非人工发码，删除不符合事实的说明。",
+      "不要在未核实交易前承诺已付款、已退款或某个具体处理时限。",
+      "只请客户通过正式客服渠道提供核对所需资料，不索取密码或验证码。",
+    ],
     relatedSkillTitle: "AI 客服回复系统 Skill",
     relatedSkillHref: "/products/original-skills/customer-service-reply-skill",
   },

@@ -82,20 +82,32 @@ export default async function ExampleDetailPage({ params }: ExampleDetailPagePro
       <section className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
         <article className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
           <div className="grid lg:grid-cols-2">
-            <section className="border-b border-slate-200 p-6 sm:p-8 lg:border-b-0 lg:border-r">
+            <section className="min-w-0 border-b border-slate-200 p-6 sm:p-8 lg:border-b-0 lg:border-r">
               <h2 className="text-sm font-bold text-slate-500">{example.beforeLabel}</h2>
-              <pre className="mt-4 whitespace-pre-wrap rounded-2xl border border-slate-200 bg-slate-50 p-5 text-sm leading-7 text-slate-700">
+              <pre className="mt-4 whitespace-pre-wrap break-words rounded-2xl border border-slate-200 bg-slate-50 p-5 text-sm leading-7 text-slate-700">
                 {example.before}
               </pre>
             </section>
-            <section className="p-6 sm:p-8">
+            <section className="min-w-0 p-6 sm:p-8">
               <h2 className="text-sm font-bold text-violet-700">{example.afterLabel}</h2>
-              <pre className="mt-4 whitespace-pre-wrap rounded-2xl border border-violet-100 bg-violet-50/70 p-5 text-sm leading-7 text-slate-800">
+              <pre className="mt-4 whitespace-pre-wrap break-words rounded-2xl border border-violet-100 bg-violet-50/70 p-5 text-sm leading-7 text-slate-800">
                 {example.after}
               </pre>
             </section>
           </div>
         </article>
+
+        <section className="mt-8 border-y border-neutral-200 py-8">
+          <h2 className="text-xl font-semibold text-neutral-950">拿自己的资料试做时，检查这三件事</h2>
+          <ol className="mt-5 divide-y divide-neutral-200">
+            {example.checks.map((check, index) => (
+              <li key={check} className="flex gap-4 py-4 text-sm leading-7 text-neutral-700">
+                <span className="shrink-0 font-mono text-xs text-emerald-700">{String(index + 1).padStart(2, "0")}</span>
+                <span>{check}</span>
+              </li>
+            ))}
+          </ol>
+        </section>
 
         <section className="mt-8 rounded-3xl border border-violet-200 bg-white p-6 shadow-sm sm:p-8">
           <div className="text-sm font-semibold text-violet-700">对应工具或服务</div>
