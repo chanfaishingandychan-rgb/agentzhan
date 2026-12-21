@@ -45,12 +45,20 @@ export default async function GuidePage({ params }: GuidePageProps) {
 
   const relatedGuides = getRelatedGuides(guide.slug, 3);
   const productCta = guide.productCta ?? {
-    eyebrow: "可下载 Prompt 包",
-    title: "AI 办公提效模板包",
-    description: "会议纪要、周报、邮件、SOP 和资料总结模板，适合看完教程后直接复用。",
-    href: "/products/ai-office-prompt-pack",
-    priceLabel: "¥29.9 下载 →",
+    eyebrow: "先免费试做",
+    title: "浏览公开的 AI 资源",
+    description: "从教程和提示词中挑一个适合自己的任务，实际试做并核对结果。",
+    href: "/free-ai-pack",
+    priceLabel: "查看免费资源 →",
   };
+  const ctaContent = (
+    <>
+      <div className="text-sm font-semibold text-emerald-700">{productCta.eyebrow}</div>
+      <div className="mt-2 text-lg font-semibold">{productCta.title}</div>
+      <p className="mt-2 text-sm leading-6 text-neutral-600">{productCta.description}</p>
+      <div className="mt-4 text-sm font-semibold text-neutral-950">{productCta.priceLabel}</div>
+    </>
+  );
   const articleJsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
@@ -254,18 +262,22 @@ export default async function GuidePage({ params }: GuidePageProps) {
             </div>
           </section>
 
-          <TrackedLink
-            href={productCta.href}
-            eventName="guide-product-cta"
-            className="block rounded border border-neutral-200 p-5 transition hover:border-emerald-600"
-          >
-            <div className="text-sm font-semibold text-emerald-700">{productCta.eyebrow}</div>
-            <div className="mt-2 text-lg font-semibold">{productCta.title}</div>
-            <p className="mt-2 text-sm leading-6 text-neutral-600">{productCta.description}</p>
-            <div className="mt-4 text-sm font-semibold text-neutral-950">
-              {productCta.priceLabel}
-            </div>
-          </TrackedLink>
+          {guide.productCta ? (
+            <TrackedLink
+              href={productCta.href}
+              eventName="guide-product-cta"
+              className="block rounded border border-neutral-200 p-5 transition hover:border-emerald-600"
+            >
+              {ctaContent}
+            </TrackedLink>
+          ) : (
+            <Link
+              href={productCta.href}
+              className="block rounded border border-neutral-200 p-5 transition hover:border-emerald-600"
+            >
+              {ctaContent}
+            </Link>
+          )}
 
           <TrackedLink
             href="/consulting"
