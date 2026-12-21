@@ -150,6 +150,16 @@ export default async function GuidePage({ params }: GuidePageProps) {
                     <p key={paragraph}>{paragraph}</p>
                   ))}
                 </div>
+                {section.resource && (
+                  <div className="mt-5 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-1">
+                    <Link
+                      href={section.resource.href}
+                      className="inline-flex min-h-11 items-center text-sm font-semibold text-emerald-900 underline underline-offset-4 hover:text-emerald-700 focus-visible:outline-emerald-800"
+                    >
+                      {section.resource.title}
+                    </Link>
+                  </div>
+                )}
               </section>
             ))}
           </section>

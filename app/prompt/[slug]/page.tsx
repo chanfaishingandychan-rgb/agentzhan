@@ -155,6 +155,17 @@ export default async function PromptPage({ params }: PromptPageProps) {
         </div>
       </div>
 
+      {prompt.slug === "enterprise-office-02" && prompt.tier === "free" && (
+        <div className="mb-10 rounded-2xl border border-slate-200 bg-white px-5 py-2">
+          <Link
+            href="/products/ai-office-prompt-pack"
+            className="inline-flex min-h-11 items-center text-sm font-semibold text-violet-800 underline underline-offset-4 hover:text-violet-600 focus-visible:outline-violet-800"
+          >
+            还要做周报、邮件或 SOP？查看办公模板包
+          </Link>
+        </div>
+      )}
+
       {/* Best practices */}
       <section className="mb-10">
         <h2 className="mb-4 text-lg font-semibold text-slate-900">最佳实践</h2>

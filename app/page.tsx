@@ -106,40 +106,49 @@ export default async function HomePage() {
 
   return (
     <main>
-      <section className="relative isolate min-h-[720px] overflow-hidden border-b border-neutral-300 bg-[#f5f4ef] sm:min-h-[760px] lg:min-h-[680px]">
-        <Image
-          src="/hero-workspace-v2.jpg"
-          alt="明亮工作空间中的电脑、笔记本与手机"
-          fill
-          priority
-          quality={90}
-          sizes="100vw"
-          className="object-cover object-center"
-        />
-        <div className="relative z-10 mx-auto flex max-w-5xl flex-col items-center px-5 pt-12 text-center sm:px-8 sm:pt-16 lg:pt-14">
-          <div className="text-xs font-semibold text-emerald-800">中文 AI 工作指南</div>
-          <h1 className="mt-3 text-2xl font-semibold text-neutral-950 sm:text-3xl">Agent站</h1>
-          <p className="mt-3 max-w-4xl text-4xl font-semibold leading-[1.08] text-neutral-950 sm:text-6xl lg:text-7xl">
-            把 AI 用进真正的工作里。
-          </p>
-          <p className="mt-5 max-w-2xl text-base leading-7 text-neutral-700 sm:text-lg">
-            清楚的中文教程、输入输出示例与可直接使用的工作方案。
-          </p>
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-x-7 gap-y-3 sm:mt-7">
+      <section className="border-b border-neutral-300 bg-[#f5f4ef]">
+        <div className="mx-auto grid max-w-7xl items-center gap-7 px-5 py-9 sm:gap-10 sm:px-8 sm:py-12 lg:grid-cols-[1fr_1.05fr] lg:gap-14 lg:py-16">
+          <div>
+            <div className="text-sm font-semibold text-emerald-800">Agent站 · 中文 AI 工作指南</div>
+            <h1 className="mt-4 max-w-[12em] text-[2rem] font-semibold leading-tight tracking-tight text-neutral-950 min-[380px]:text-4xl sm:text-5xl">
+              把 AI 用进日常工作
+            </h1>
+            <p className="mt-4 max-w-md text-base leading-7 text-neutral-700 sm:text-lg">
+              整理会议纪要、用 Word 改稿，或学会配置 AI 工具。跟着中文教程做一步，也可以直接复制提示词。
+            </p>
+            <Link
+              href="/free-ai-pack#free-resources"
+              className="mt-6 inline-flex min-h-12 items-center gap-2 rounded-lg bg-emerald-800 px-5 py-3 text-sm font-semibold text-white transition hover:bg-emerald-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-800 focus-visible:ring-offset-4"
+            >
+              查看免费教程和模板 <ArrowRight aria-hidden="true" className="h-4 w-4" />
+            </Link>
+            <nav aria-label="其他入门方式" className="mt-3 flex flex-wrap gap-x-6 gap-y-1">
               <TrackedLink
                 href="/start-here"
                 eventName="hero-start-here"
-                className="inline-flex items-center gap-1.5 text-base font-semibold text-emerald-800 transition-colors hover:text-emerald-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-4"
+                className="inline-flex min-h-11 items-center text-sm font-medium text-neutral-700 underline decoration-neutral-400 underline-offset-4 hover:text-emerald-800 focus-visible:outline-emerald-800"
               >
-                从这里开始 <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                第一次用 AI
               </TrackedLink>
               <TrackedLink
                 href="/examples"
                 eventName="hero-examples"
-                className="inline-flex items-center gap-1.5 text-base font-semibold text-neutral-800 transition-colors hover:text-neutral-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-700 focus-visible:ring-offset-4"
+                className="inline-flex min-h-11 items-center text-sm font-medium text-neutral-700 underline decoration-neutral-400 underline-offset-4 hover:text-emerald-800 focus-visible:outline-emerald-800"
               >
-                查看操作示例 <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                查看操作示例
               </TrackedLink>
+            </nav>
+          </div>
+          <div className="relative aspect-[16/7] overflow-hidden rounded-2xl bg-neutral-200 sm:aspect-[16/8] lg:aspect-[4/3]">
+            <Image
+              src="/hero-workspace-v2.jpg"
+              alt=""
+              fill
+              priority
+              quality={90}
+              sizes="(max-width: 1023px) 95vw, 600px"
+              className="object-cover object-[center_75%]"
+            />
           </div>
         </div>
       </section>

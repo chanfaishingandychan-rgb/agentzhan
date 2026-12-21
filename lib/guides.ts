@@ -1,6 +1,7 @@
 export type GuideSection = {
   title: string;
   body: string[];
+  resource?: { title: string; href: string };
 };
 
 export type GuideFaq = {
@@ -181,6 +182,10 @@ export const guides: Guide[] = [
           "会议记录可以固定输出为结论、待办、负责人、截止日期和待确认问题；报告可以固定输出为执行摘要、证据、风险和下一步；文章改稿可以固定检查重复、空话、逻辑跳跃和事实来源。",
           "固定输出结构后，每次只需要更换原始材料。这样做比不断寻找新的 Prompt 更稳定，也更容易让同事一起使用。",
         ],
+        resource: {
+          href: "/prompt/enterprise-office-02",
+          title: "免费复制会议纪要提示词（无需邮箱）",
+        },
       },
       {
         title: "第五步：保护敏感资料并保留人工确认",
@@ -226,9 +231,9 @@ export const guides: Guide[] = [
     productCta: {
       eyebrow: "配套办公模板",
       title: "AI 办公提效 Prompt 包",
-      description: "包含会议纪要、周报、邮件、SOP 和资料总结模板，安装完成后可以直接套用。",
+      description: "包含会议纪要、周报、邮件、SOP 和资料总结模板，可按工作场景选用。",
       href: "/products/ai-office-prompt-pack",
-      priceLabel: "¥29.9 下载 →",
+      priceLabel: "查看模板包内容与购买方式 →",
     },
   },
   {

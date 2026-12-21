@@ -41,7 +41,7 @@ const useCases = [
 const faqItems = [
   {
     question: "购买后怎样拿到文件？",
-    answer: "扫码付款后通过微信联系，客服核对后发送下载码。回到本页输入下载码即可下载 ZIP。",
+    answer: "先加客服微信，确认内容与交付方式。客服会提供付款方式；确认收款后会发送下载码，在本页输入即可下载 ZIP。",
   },
   {
     question: "这些 Prompt 可以用在哪些 AI？",
@@ -132,7 +132,7 @@ export default async function OfficePromptPackPage({ searchParams }: OfficePromp
                 href="#buy"
                 className="inline-flex h-11 items-center rounded-full bg-white px-6 text-sm font-semibold text-slate-950 transition hover:-translate-y-0.5"
               >
-                扫码购买 {officePromptPackProduct.priceLabel}
+                查看购买流程
               </a>
               <a
                 href="#included"
@@ -157,7 +157,7 @@ export default async function OfficePromptPackPage({ searchParams }: OfficePromp
               href="#buy"
               className="mt-7 inline-flex h-11 w-full items-center justify-center rounded-full bg-gradient-to-r from-violet-600 to-blue-600 text-sm font-semibold text-white transition hover:-translate-y-0.5"
             >
-              购买并下载
+              查看购买与交付方式
             </a>
           </aside>
         </div>
