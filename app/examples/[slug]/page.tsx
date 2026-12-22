@@ -116,6 +116,14 @@ export default async function ExampleDetailPage({ params }: ExampleDetailPagePro
             这个模拟示例只展示其中一个用法。你可以参考资料范围、处理步骤和检查清单，把同一方法套到自己的工作里，并自行核对结果。
           </p>
           <div className="mt-5 flex flex-wrap gap-3">
+            {example.practiceHref && (
+              <Link
+                href={example.practiceHref}
+                className="inline-flex min-h-11 items-center rounded-full bg-violet-700 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-violet-800"
+              >
+                用同一份提示词试做
+              </Link>
+            )}
             <Link
               href={example.relatedSkillHref}
               className="inline-flex h-11 items-center rounded-full bg-slate-950 px-6 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-violet-700"

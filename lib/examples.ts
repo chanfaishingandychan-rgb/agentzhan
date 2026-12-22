@@ -10,6 +10,7 @@ export type ExampleCase = {
   checks: string[];
   relatedSkillTitle: string;
   relatedSkillHref: string;
+  practiceHref?: string;
 };
 
 export const exampleCases: ExampleCase[] = [
@@ -43,12 +44,13 @@ export const exampleCases: ExampleCase[] = [
       "今日同客户讨论新版页面。客户说首页不够清楚，要突出免费资源和 Skill 包。客服入口要明显。下周三前先改首页，阿明负责文案，小林负责上线。客户担心付款后不知道怎样下载，要加下载码说明。还有 FAQ 要补。",
     afterLabel: "参考输出",
     after:
-      "会议主题：新版页面优化\n\n已确定事项：\n1. 首页需要突出免费资源和 Skill 包。\n2. 客服/微信咨询入口需要更明显。\n3. 购买流程需补充下载码说明。\n4. FAQ 需要补充付款后如何下载。\n\n行动项：\n- 首页文案优化：阿明负责，下周三前完成。\n- 页面上线：小林负责，下周三前完成。\n- FAQ 与下载码说明：负责人待确认。\n\n风险提醒：付款后下载流程如果不清楚，会影响信任和成交。",
+      "会议主题：新版页面优化\n\n已排定的计划：\n- 下周三前先调整首页：阿明负责文案，小林负责上线。原文未分别注明两人的截止时间。\n\n客户建议：\n- 突出免费资源和 Skill 包。\n- 让客服入口更明显。\n- 补充下载码说明和 FAQ。\n\n待确认：客服入口、下载码说明和 FAQ 的负责人及截止日期未注明，不能当作已分派的行动项。",
     checks: [
       "把每个行动项对回原始记录，确认负责人和截止日期没有错配。",
       "原始记录没有交代的负责人，保留为待确认，不补写人名。",
       "请参会者确认 AI 整理的决定与建议是否真的在会议上达成。",
     ],
+    practiceHref: "/prompt/enterprise-office-02",
     relatedSkillTitle: "AI 办公助手 Skill",
     relatedSkillHref: "/products/original-skills/ai-office-assistant-skill",
   },

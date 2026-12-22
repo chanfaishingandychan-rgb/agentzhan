@@ -4,6 +4,8 @@ import Link from "next/link";
 import { LeadCaptureForm } from "@/components/lead-capture-form";
 import { siteConfig } from "@/lib/site";
 
+const meetingPromptHref = "/prompt/enterprise-office-02";
+
 const packCards = [
   {
     title: "浏览 AI 提示词库",
@@ -57,7 +59,7 @@ export default function FreeAiPackPage() {
         <div className="pointer-events-none absolute -right-40 -top-40 h-[560px] w-[560px] rounded-full bg-violet-600/20 blur-[120px]" />
         <div className="pointer-events-none absolute -bottom-40 -left-40 h-[420px] w-[420px] rounded-full bg-blue-600/15 blur-[100px]" />
 
-        <div className="relative mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[1fr,0.85fr] lg:px-8 lg:py-24">
+        <div className="relative mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
           <div>
             <div className="inline-flex rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-xs font-semibold text-violet-100">
               免费资源
@@ -72,7 +74,7 @@ export default function FreeAiPackPage() {
               直接看免费资源 →
             </a>
 
-            <div className="mt-8 grid gap-3 sm:grid-cols-2">
+            <div className="mt-8 grid max-w-3xl gap-3 sm:grid-cols-2">
               {useCases.map((item) => (
                 <div key={item} className="rounded-2xl border border-white/10 bg-white/[0.06] p-4 text-sm leading-6 text-slate-200">
                   {item}
@@ -80,22 +82,21 @@ export default function FreeAiPackPage() {
               ))}
             </div>
           </div>
-
-          <div className="rounded-3xl border border-white/10 bg-white/[0.08] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.28)] backdrop-blur">
-            <div className="rounded-2xl bg-white p-5">
-              <div className="text-sm font-semibold text-violet-700">告诉我们下一步做什么</div>
-              <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-950">登记工作包需求</h2>
-              <p className="mt-3 text-sm leading-6 text-slate-500">
-                当前表单只记录邮箱和感兴趣的主题，不会即时发送下载文件。请先浏览下方已公开的免费资源。
-              </p>
-              <LeadCaptureForm source="free-ai-pack-page" />
-            </div>
-          </div>
         </div>
       </section>
 
       <section id="free-resources" className="mx-auto max-w-7xl scroll-mt-24 px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
         <h2 className="mb-6 text-2xl font-semibold text-slate-950">现在就能使用</h2>
+        <Link
+          href={meetingPromptHref}
+          className="group mb-5 block rounded-3xl border border-violet-200 bg-violet-50 p-6 transition hover:border-violet-400"
+        >
+          <h3 className="text-lg font-bold tracking-tight text-slate-950 group-hover:text-violet-800">
+            免费复制会议纪要提示词（无需邮箱）
+          </h3>
+          <p className="mt-2 text-sm leading-7 text-slate-700">把会议记录整理成纪要和行动项。打开提示词页面即可复制，在 ChatGPT 中试用。</p>
+          <span className="mt-4 block text-sm font-semibold text-violet-700">查看提示词 →</span>
+        </Link>
         <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
           {packCards.map((pack) => (
             <Link key={pack.title} href={pack.href} className="group rounded-3xl border border-slate-200 bg-white p-6 shadow-sm transition hover:border-emerald-400">
@@ -107,6 +108,17 @@ export default function FreeAiPackPage() {
               <span className="mt-5 block text-sm font-semibold text-emerald-700">立即阅读 →</span>
             </Link>
           ))}
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-4 pb-12 sm:px-6 lg:px-8 lg:pb-16">
+        <div className="max-w-2xl rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+          <div className="text-sm font-semibold text-violet-700">可选</div>
+          <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-950">登记工作包需求</h2>
+          <p className="mt-3 text-sm leading-6 text-slate-600">
+            想建议下一套工作包的主题？表单只记录邮箱和感兴趣的主题，不会即时发送下载文件。使用上方免费资源无需填写。
+          </p>
+          <LeadCaptureForm source="free-ai-pack-page" />
         </div>
       </section>
 
