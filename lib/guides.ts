@@ -147,7 +147,7 @@ export const guides: Guide[] = [
     category: "ChatGPT 教学",
     audience: "上班族、行政人员、内容编辑、学生",
     readingTime: "9 分钟",
-    updatedAt: "2026-09-19T00:00:00.000Z",
+    updatedAt: "2026-12-23T02:00:00.000Z",
     keywords: ["ChatGPT for Word", "ChatGPT Word插件", "Word AI怎么用", "ChatGPT办公", "Word AI写作"],
     outcome: "完成 ChatGPT for Word 的基础设置，并用四个可复制方法处理真实 Word 文档。",
     intro: [
@@ -158,9 +158,13 @@ export const guides: Guide[] = [
       {
         title: "第一步：安装并登入正确的 ChatGPT 账号",
         body: [
-          "在 Microsoft Marketplace 找到 ChatGPT 的 Word 加载项，完成安装后打开 Word，并在侧边栏登入 ChatGPT。免费方案也可使用，但会共享账号现有的使用额度。",
-          "如果你使用公司电脑，加载项可能需要 Microsoft 365 管理员批准。安装前先确认公司是否允许把工作文件交给外部 AI 服务处理，不要绕过组织的权限和保密要求。",
+          "打开下方 Microsoft Marketplace 官方页面，确认发布者为 OpenAI, LLC，点击获取并按提示安装。打开 Word 后，从功能区进入 ChatGPT，在侧边栏登录账号；使用工作账号时选对工作区。免费方案也可使用，但有用量限制；部分付费方案的 Word 用量会与 Codex 等高级功能共享。",
+          "如果你使用公司电脑，加载项可能需要 Microsoft 365 管理员批准，公司 ChatGPT 工作区也可能需要管理员启用 Word 功能。安装前先确认公司是否允许把工作文件交给外部 AI 服务处理，不要绕过组织的权限和保密要求。",
         ],
+        resource: {
+          title: "官方安装入口：Microsoft Marketplace（OpenAI, LLC）",
+          href: "https://marketplace.microsoft.com/en-us/product/WA200010215",
+        },
       },
       {
         title: "第二步：先用它整理文档，不要急着重写",
@@ -226,7 +230,7 @@ export const guides: Guide[] = [
       { title: "AI 办公日常工作流", href: "/guides/ai-office-daily-workflow" },
       { title: "AI 办公提效 Prompt 包", href: "/products/ai-office-prompt-pack" },
       { title: "ChatGPT 安装与设置服务", href: "/services/chatgpt-setup" },
-      { title: "OpenAI 官方更新说明", href: "https://help.openai.com/en/articles/6825453-chatgpt-release-notes" },
+      { title: "OpenAI 官方 Word 安装与用量说明", href: "https://help.openai.com/en/articles/20001526-chatgpt-for-word" },
     ],
     productCta: {
       eyebrow: "配套办公模板",
