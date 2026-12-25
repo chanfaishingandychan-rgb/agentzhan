@@ -37,6 +37,101 @@ export type Guide = {
 
 export const guides: Guide[] = [
   {
+    "slug": "chatgpt-cantonese-lip-reading-test",
+    "title": "ChatGPT 能看口形读懂粤语吗？用静音视频做个盲测",
+    "shortTitle": "AI 粤语读唇盲测",
+    "description": "用六段自己录制的无声视频，检查 GPT-6.3 Astra 能否根据口形推测粤语，并了解声调、相似口形和语境猜测的限制。",
+    "category": "ChatGPT 教学",
+    "audience": "AI 初学者、粤语用户、视频创作者",
+    "readingTime": "6 分钟",
+    "keywords": [
+      "ChatGPT读唇",
+      "粤语口形识别",
+      "AI唇语",
+      "ChatGPT静音视频",
+      "GPT-6.3 Astra"
+    ],
+    "outcome": "设计一次没有原声、字幕或答案提示的小测试，独立比较 AI 的猜测与真实答案。",
+    "intro": [
+      "能分析无声视频，不等于能逐字读唇。嘴唇开合、圆唇、下颌和舌头的可见运动可以提供线索，但声调与许多发音区别并不会清楚显示在画面中。比如粤语的「詩」「史」「事」声母韵母相同、声调不同，单看口形很难区分。",
+      "2024 年发表的 Cantonese sentence dataset for lip-reading 研究建立了粤语读唇数据集，训练和测试专门的识别模型。这说明该方向有真实研究，并不是 ChatGPT 的粤语读唇准确率测试。这里提供的是一次可重复的小练习，没有已完成的测试结果。"
+    ],
+    "steps": [
+      {
+        "title": "第一步：确认当前账号支持视频分析",
+        "body": [
+          "OpenAI 的视频分析说明列出 GPT-6.3 Astra 在 ChatGPT Work 和 Codex 的支持情况：Plus、Pro、Business、Enterprise 用户可使用，但客户端、模型与工作区权限会影响实际开放情况。选择支持视频分析的模型，使用 MP4 或 WebM 格式；官方上限为 512 MB，练习只需要几秒的小文件。临时聊天与 Lockdown Mode 不支持该功能。不要为了这次测试额外购买方案。"
+        ],
+        "resource": {
+          "title": "OpenAI 官方视频分析说明",
+          "href": "https://help.openai.com/en/articles/20001708-analyze-uploaded-videos-with-video-understanding"
+        }
+      },
+      {
+        "title": "第二步：自己录六段短片，去掉答案线索",
+        "body": [
+          "只拍摄自愿参加的人，最好自己录制。让被摄者私下保存六个短句的答案，正面拍摄自然说话，光线和距离尽量一致。前三段使用差异较明显的发音，后三段用相近口形或只差声调的词语。每段只说一次。",
+          "用手机或视频编辑器导出不含音轨的 MP4 / WebM（不只是把播放音量调成零）。关闭自动字幕，文件名只写 01 至 06，画面不出现答案、相关文字或能提示内容的背景。答案表留在本地。"
+        ]
+      },
+      {
+        "title": "第三步：在没有上下文的新对话里逐段猜",
+        "body": [
+          "每段使用独立的新对话，不把前几段的答案、候选词或正确例子发给模型。保持相同的模型与提示词。要求它把看不清或不能确定的位置明确留空，不强行拼成完整句子。普通新对话仍可能有历史记忆；避免使用与个人背景相关的句子，以降低额外线索。",
+          "先保存所有原始回答，不在途中纠正；六段全部完成后再打开答案表。不要把带声音的原视频补发到同一轮测试中。"
+        ]
+      },
+      {
+        "title": "第四步：对答案，不把猜中一次当成成功",
+        "body": [
+          "记录编号、真实句子、模型第一次猜测、正确字／错字／漏字／不确定处。允许粤语书面写法差异，评分规则先定好，区分整句正确与部分正确。也记录相似口形的三段是否特别容易错。",
+          "这六段是个人体验，不是正式准确率评估；不能从少量句子推广到陌生人、远距离画面或任意语言。OpenAI 也说明模型可能只分析视频部分画面，较短的动作可能漏掉。不会读出的部分不要当成已确认内容。"
+        ],
+        "resource": {
+          "title": "粤语读唇研究原文（IET Image Processing）",
+          "href": "https://ietresearch.onlinelibrary.wiley.com/doi/10.1049/ipr2.13123"
+        }
+      }
+    ],
+    "prompt": "请只根据我上传的无声短片中的口形变化，尝试推测这段粤语。\n\n1. 按可辨认的片段写出你有把握的字词。\n2. 对于看不清、不能区分声调或多个词都可能的地方，标记［看不清］，不要强行补成完整句子。\n3. 如果有多种可能，只列出少量候选，并说明哪里不确定。\n4. 不使用音讯、字幕或其他语境提示，不把推测写成确认的原话。\n\n如果画面不足以判断，请直接说无法识别。",
+    "checklist": [
+      "自己拍摄或确认被摄者同意",
+      "核实导出文件没有音轨、字幕或答案提示",
+      "六段先锁定答案和评分规则",
+      "每段独立测试并保留第一次回答",
+      "全部完成才核对，不虚构正确率"
+    ],
+    "faqs": [
+      {
+        "question": "ChatGPT 可以准确读唇吗？",
+        "answer": "可以尝试分析无声视频，但目前不能据此保证准确转写任意粤语。看不清的运动、相似口形和声调都会造成歧义。这里没有经过验证的 Astra 粤语读唇准确率。"
+      },
+      {
+        "question": "为什么不能直接按静音按钮？",
+        "answer": "静音可能只是播放设置，上传文件仍可能包含原始音轨。要隔绝听觉线索，应导出没有音轨的文件。"
+      },
+      {
+        "question": "能不能用别人的视频试？",
+        "answer": "请只使用你自己拍摄且有权分享的素材，并征得被摄者同意。不要用推测的读唇结果冒充他人的真实发言。"
+      }
+    ],
+    "related": [
+      {
+        "title": "ChatGPT 新手工作流",
+        "href": "/guides/chatgpt-beginner-workflow"
+      },
+      {
+        "title": "AI 短视频脚本教程",
+        "href": "/guides/short-video-ai-script-workflow"
+      },
+      {
+        "title": "OpenAI 官方视频分析说明",
+        "href": "https://help.openai.com/en/articles/20001708-analyze-uploaded-videos-with-video-understanding"
+      }
+    ],
+    "updatedAt": "2026-12-25T02:00:00.000Z"
+  },
+  {
     slug: "ai-agent-what-is-and-how-to-use",
     title: "AI Agent 是什么？和 ChatGPT 有什么分别：新手使用与选择指南",
     shortTitle: "AI Agent 新手指南",
@@ -1431,7 +1526,8 @@ const relatedGuideSlugs: Record<string, string[]> = {
   "xiaohongshu-ai-content-plan": ["short-video-ai-script-workflow", "ecommerce-ai-product-listing", "ai-one-person-company-start-guide"],
   "ai-customer-service-knowledge-base": ["ecommerce-ai-product-listing", "ai-workflow-for-small-business", "ai-office-daily-workflow"],
   "ecommerce-ai-product-listing": ["ai-customer-service-knowledge-base", "xiaohongshu-ai-content-plan", "short-video-ai-script-workflow"],
-  "short-video-ai-script-workflow": ["xiaohongshu-ai-content-plan", "ecommerce-ai-product-listing", "ai-one-person-company-start-guide"],
+  "short-video-ai-script-workflow": ["xiaohongshu-ai-content-plan", "ecommerce-ai-product-listing", "chatgpt-cantonese-lip-reading-test"],
+  "chatgpt-cantonese-lip-reading-test": ["chatgpt-beginner-workflow", "short-video-ai-script-workflow", "ai-office-daily-workflow"],
   "ai-workflow-for-small-business": ["ai-agent-what-is-and-how-to-use", "ai-customer-service-knowledge-base", "ai-office-daily-workflow"],
   "ai-novel-writing-with-chatgpt": ["chatgpt-beginner-workflow", "short-video-ai-script-workflow", "sell-ai-prompt-pack"],
   "ai-personal-website-monetization": ["ai-one-person-company-start-guide", "sell-ai-prompt-pack", "xiaohongshu-ai-content-plan"],
