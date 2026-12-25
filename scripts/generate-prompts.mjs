@@ -447,7 +447,7 @@ function buildEnterpriseOfficePromptItem(item, index) {
       `尤其适合${item.targetUsers.join("、")}`,
       `需要输入${requiredInputsText}时使用`,
     ],
-    prompt: buildEnterpriseOfficePromptText(item),
+    prompt: item.prompt ?? buildEnterpriseOfficePromptText(item),
     instructions: [
       `先准备这些信息：${requiredInputsText}。`,
       "把真实数据、业务背景、协作对象、公司制度和交付边界填入提示词，不要让 AI 自行猜测。",

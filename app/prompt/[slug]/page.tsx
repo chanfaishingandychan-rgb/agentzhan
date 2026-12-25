@@ -156,10 +156,16 @@ export default async function PromptPage({ params }: PromptPageProps) {
       </div>
 
       {prompt.slug === "enterprise-office-02" && prompt.tier === "free" && (
-        <div className="mb-10 rounded-2xl border border-slate-200 bg-white px-5 py-2">
+        <div className="mb-10 space-y-2 border-y border-slate-200 py-4">
+          <Link
+            href="/examples/meeting-notes-to-minutes"
+            className="block min-h-11 py-2 text-sm font-semibold text-emerald-700 underline underline-offset-4 hover:text-emerald-900"
+          >
+            先看模拟会议记录如何整理成纪要
+          </Link>
           <Link
             href="/products/ai-office-prompt-pack"
-            className="inline-flex min-h-11 items-center text-sm font-semibold text-violet-800 underline underline-offset-4 hover:text-violet-600 focus-visible:outline-violet-800"
+            className="block min-h-11 py-2 text-sm font-semibold text-slate-700 underline underline-offset-4 hover:text-slate-950"
           >
             还要做周报、邮件或 SOP？查看办公模板包
           </Link>
