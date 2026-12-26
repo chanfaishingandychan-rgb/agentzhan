@@ -10,6 +10,7 @@ import {
 import { siteConfig } from "@/lib/site";
 
 const includedItems = [
+  "README 使用说明",
   "会议纪要 Prompt",
   "周报 Prompt",
   "商务邮件回复 Prompt",
@@ -21,7 +22,7 @@ const includedItems = [
 
 const useCases = [
   {
-    title: "会议后 5 分钟出纪要",
+    title: "会议后整理可执行纪要",
     desc: "把录音转写或手动要点交给 AI，输出结论、待办、负责人和截止时间。",
   },
   {
@@ -132,15 +133,18 @@ export default async function OfficePromptPackPage({ searchParams }: OfficePromp
                 href="#buy"
                 className="inline-flex h-11 items-center rounded-full bg-white px-6 text-sm font-semibold text-slate-950 transition hover:-translate-y-0.5"
               >
-                查看购买流程
+                {officePromptPackProduct.priceLabel} · 查看购买流程
               </a>
-              <a
-                href="#included"
-                className="inline-flex h-11 items-center rounded-full border border-white/15 bg-white/5 px-6 text-sm font-semibold text-white backdrop-blur transition hover:bg-white/10"
+              <Link
+                href="/prompt/enterprise-office-02"
+                className="inline-flex min-h-11 items-center rounded-full border border-white/15 bg-white/5 px-6 py-2 text-sm font-semibold text-white backdrop-blur transition hover:bg-white/10"
               >
-                查看包含内容
-              </a>
+                先免费试用会议纪要提示词
+              </Link>
             </div>
+            <p className="mt-4 max-w-xl text-sm leading-6 text-slate-300">
+              免费示例无需登记，可直接复制。付费包是 8 个 Markdown 文件（含使用说明），不是软件订阅；先联系微信客服，确认后付款，收到下载码再下载 ZIP。
+            </p>
           </div>
 
           <aside className="rounded-3xl border border-white/10 bg-white/[0.06] p-6 text-white shadow-[0_24px_80px_rgba(0,0,0,0.24)] backdrop-blur">
@@ -149,7 +153,7 @@ export default async function OfficePromptPackPage({ searchParams }: OfficePromp
             <div className="mt-2 text-sm text-slate-300">一次性下载，长期自用</div>
             <div className="mt-6 space-y-3 text-sm text-slate-200">
               <SummaryLine label="格式" value="Markdown 模板" />
-              <SummaryLine label="文件" value="8 个办公文件" />
+              <SummaryLine label="文件" value="6 个模板 + 说明 + 检查清单" />
               <SummaryLine label="适合" value="上班族 / 小团队" />
               <SummaryLine label="交付" value="下载码解锁" />
             </div>
@@ -167,6 +171,7 @@ export default async function OfficePromptPackPage({ searchParams }: OfficePromp
         <div className="space-y-8">
           <article id="included" className="scroll-mt-24 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
             <h2 className="text-2xl font-bold text-slate-950">这个包包括什么？</h2>
+            <p className="mt-2 text-sm leading-7 text-slate-600">下载后解压，打开对应 Markdown 文件，将占位内容替换为自己的资料，再复制到常用 AI 对话工具。</p>
             <div className="mt-6 grid gap-3 sm:grid-cols-2">
               {includedItems.map((item) => (
                 <div key={item} className="rounded-2xl border border-slate-200 bg-slate-50 p-4 text-sm font-semibold leading-6 text-slate-700">
