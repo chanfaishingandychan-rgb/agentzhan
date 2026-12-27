@@ -104,21 +104,10 @@ export default function FreeAiPackPage() {
         </div>
       </section>
 
-      <section className="border-b border-neutral-200 bg-neutral-50">
-        <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
-          <p className="text-sm font-semibold text-emerald-700">02 / 可选</p>
-          <h2 className="mt-3 text-2xl font-semibold sm:text-3xl">登记工作包需求</h2>
-          <p className="mt-4 max-w-2xl text-sm leading-7 text-neutral-600">
-            想建议下一套工作包的主题？表单只记录邮箱和感兴趣的主题，不会即时发送下载文件。使用上方免费资源无需填写。
-          </p>
-          <div className="max-w-2xl [&_form]:mx-0"><LeadCaptureForm source="free-ai-pack-page" /></div>
-        </div>
-      </section>
-
       <section className="py-14 sm:py-20">
         <div className="mx-auto grid max-w-6xl gap-8 px-5 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
           <div>
-            <p className="text-sm font-semibold text-emerald-700">03 / 下一步</p>
+            <p className="text-sm font-semibold text-emerald-700">02 / 下一步</p>
             <h2 className="mt-3 text-3xl font-semibold">先试一件事，再决定要不要进阶</h2>
           </div>
           <div className="space-y-4 text-sm leading-7 text-neutral-600">
@@ -126,7 +115,7 @@ export default function FreeAiPackPage() {
               选一篇与你今天工作最接近的教程，照着步骤做一次，并检查输出是否真的能用。
             </p>
             <p>
-              需要更完整的模板或一对一协助时，再比较付费 Prompt 包与咨询服务的交付内容。
+              如果会议纪要示例适合你的工作，可以再看看包含周报、邮件、SOP、资料总结与汇报的办公模板包。它是一次性下载的 Markdown 模板，不是订阅；购买前先确认内容和交付方式。
             </p>
             <div className="pt-2">
               <div className="flex flex-wrap gap-x-6 gap-y-3">
@@ -134,7 +123,7 @@ export default function FreeAiPackPage() {
                   href="/products/ai-office-prompt-pack"
                   className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-neutral-950 hover:text-emerald-700"
                 >
-                  查看 ¥29.9 办公 Prompt 包 <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                  查看 ¥29.9 办公模板包与购买方式 <ArrowRight aria-hidden="true" className="h-4 w-4" />
                 </Link>
                 <Link
                   href="/guides"
@@ -147,6 +136,17 @@ export default function FreeAiPackPage() {
           </div>
         </div>
       </section>
+      <section className="border-b border-neutral-200 bg-neutral-50">
+        <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
+          <p className="text-sm font-semibold text-emerald-700">03 / 可选</p>
+          <h2 className="mt-3 text-2xl font-semibold sm:text-3xl">登记工作包需求</h2>
+          <p className="mt-4 max-w-2xl text-sm leading-7 text-neutral-600">
+            想建议下一套工作包的主题？表单只记录邮箱和感兴趣的主题，不会即时发送下载文件。使用上方免费资源无需填写。
+          </p>
+          <div className="max-w-2xl [&_form]:mx-0"><LeadCaptureForm source="free-ai-pack-page" /></div>
+        </div>
+      </section>
+
     </main>
   );
 }
