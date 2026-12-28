@@ -71,6 +71,21 @@ export function ProductPurchaseBox({ product, unlocked, unlockEnabled, downloadH
         {product.paymentImageCaption ? (
           <div className="mt-3 text-center text-xs font-semibold text-slate-500">{product.paymentImageCaption}</div>
         ) : null}
+        {product.slug === "ai-office-prompt-pack" && !qrFailed ? (
+          <div className="mt-3 text-center">
+            <a
+              href={product.paymentQrImage}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-11 items-center justify-center rounded-lg border border-violet-200 bg-white px-4 text-sm font-semibold text-violet-700 hover:bg-violet-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-500"
+            >
+              打开客服二维码原图
+            </a>
+            <p className="mt-2 text-xs leading-5 text-slate-600">
+              手机浏览本页？可打开原图，长按保存图片或截图，再到微信扫一扫选择相册中的二维码。先联系客户服务确认，不要直接付款。
+            </p>
+          </div>
+        ) : null}
       </div>
 
       <div className="mt-5 grid gap-3 rounded-2xl border border-violet-100 bg-violet-50 p-4">
