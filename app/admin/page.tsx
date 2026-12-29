@@ -104,6 +104,7 @@ export default async function AdminPage() {
   const adminNavigation = [
     { href: "/admin/agents", label: "Agent 产品", description: "提交审核与上架" },
     { href: "/admin/traffic", label: "流量分析", description: "浏览与转化" },
+    { href: "/admin/report-inquiries", label: "報表詢價", description: "客製報表工作室" },
     { href: "/admin/leads", label: "潜在客户", description: "表单线索" },
     { href: "/admin/logs", label: "任务日志", description: "执行记录" },
   ];

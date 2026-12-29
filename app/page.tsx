@@ -124,7 +124,7 @@ export default async function HomePage() {
               查看免费教程和模板 <ArrowRight aria-hidden="true" className="h-4 w-4" />
             </Link>
             <TrackedLink
-              href="https://report-workshop-hk.chanfaishingandy-cha.chatgpt.site/"
+              href="/services/report-workshop"
               eventName="hero-report-workshop"
               className="group mt-4 flex max-w-md items-center gap-3 rounded-xl border border-emerald-300 bg-white p-3.5 shadow-sm transition hover:border-emerald-700 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-800 sm:p-4"
             >

@@ -49,11 +49,7 @@ export async function POST(request: NextRequest) {
 
   const eventName = sanitizeText(payload.eventName, 80);
   const path = sanitizeRelativePath(payload.path);
-  const href =
-    eventName === "hero-report-workshop" &&
-    payload.href === "https://report-workshop-hk.chanfaishingandy-cha.chatgpt.site/"
-      ? payload.href
-      : sanitizeRelativePath(payload.href);
+  const href = sanitizeRelativePath(payload.href);
   if (!eventName || !allowedEvents.has(eventName) || !path || !href) {
     return new NextResponse(null, { status: 204 });
   }

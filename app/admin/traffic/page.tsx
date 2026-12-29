@@ -39,6 +39,7 @@ export default async function AdminTrafficPage() {
   ]);
   const isReady = stats.status === "ready";
   const conversionLabels: Record<string, string> = {
+    "hero-report-workshop": "首頁：客製報表服務",
     "hero-start-here": "首页：新手入口",
     "hero-free-pack": "首页：免费工作包",
     "hero-paid-skills": "首页：付费 Skill",
