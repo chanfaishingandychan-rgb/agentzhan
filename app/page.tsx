@@ -4,6 +4,7 @@ import {
   ArrowRight,
   BookOpen,
   BriefcaseBusiness,
+  ChartNoAxesCombined,
   Check,
   Clock3,
   ExternalLink,
@@ -122,6 +123,22 @@ export default async function HomePage() {
             >
               查看免费教程和模板 <ArrowRight aria-hidden="true" className="h-4 w-4" />
             </Link>
+            <TrackedLink
+              href="https://report-workshop-hk.chanfaishingandy-cha.chatgpt.site/"
+              eventName="hero-report-workshop"
+              className="group mt-4 flex max-w-md items-center gap-3 rounded-xl border border-emerald-300 bg-white p-3.5 shadow-sm transition hover:border-emerald-700 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-800 sm:p-4"
+            >
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-emerald-100 text-emerald-800">
+                <ChartNoAxesCombined aria-hidden="true" className="h-6 w-6" />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-xs font-semibold text-emerald-700">香港 · 客製服務</span>
+                <span className="mt-0.5 block text-base font-semibold text-neutral-950">客製報表服務</span>
+                <span className="mt-1 block text-xs leading-5 text-neutral-600">營業額、庫存成本、工時｜每日、每週、每月報表</span>
+                <span className="mt-1 block text-xs font-semibold text-emerald-800">免費查看示範 · 提交詢價</span>
+              </span>
+              <ArrowRight aria-hidden="true" className="h-5 w-5 shrink-0 text-emerald-800 transition-transform group-hover:translate-x-1" />
+            </TrackedLink>
             <nav aria-label="其他入门方式" className="mt-3 flex flex-wrap gap-x-6 gap-y-1">
               <TrackedLink
                 href="/start-here"
