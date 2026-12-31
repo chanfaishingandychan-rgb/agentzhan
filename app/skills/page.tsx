@@ -8,15 +8,15 @@ import { allSkills, skillBranches } from "@/lib/skills";
 import { siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "AI插件库 - Agent站",
+  title: "AI Skill 与 Agent 插件库｜办公、开发、营销工具",
   description:
-    "Agent站 AI插件库，按办公、开发、营销、企业流程等场景整理 Agent 外挂程式、连接工具、使用方法和落地应用。",
+    "按工作任务浏览 AI Skill 与 Agent 插件：Notion、Gmail、Google Drive、GitHub 等连接工具的用途、使用步骤与官方入口。先了解如何选择，再决定是否安装或配置。",
   alternates: {
     canonical: `${siteConfig.url}/skills`,
   },
   openGraph: {
-    title: "AI插件库 - Agent站",
-    description: "查看可落地的 Agent 插件介绍、连接工具、适合场景和使用方法。",
+    title: "AI Skill 与 Agent 插件库 - Agent站",
+    description: "按工作任务了解 AI 插件的用途、配置步骤与官方入口，也可浏览独立 AI Agent 产品目录。",
     url: `${siteConfig.url}/skills`,
     siteName: siteConfig.name,
     type: "website",
@@ -27,7 +27,7 @@ const connectedToolCount = new Set(allSkills.flatMap((skill) => skill.tools)).si
 
 const stats = [
   { label: "插件分类", value: `${skillBranches.length}` },
-  { label: "可用插件", value: `${allSkills.length}+` },
+  { label: "插件介绍", value: `${allSkills.length}` },
   { label: "连接工具", value: `${connectedToolCount}+` },
 ];
 
@@ -45,10 +45,10 @@ export default function SkillsPage() {
               Agent插件 · 外挂程式 · 自动化能力
             </div>
             <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
-              AI插件库
+              AI Skill 与 Agent 插件库
             </h1>
             <p className="mt-5 text-base leading-8 text-slate-300 sm:text-lg">
-              这里整理的是 Agent 可以安装和连接的插件能力：邮箱、文档、代码仓库、数据库、部署平台、客户线索和企业知识库。
+              从你想完成的任务出发，了解可以连接邮箱、文档、代码仓库、数据库等工具的插件与工作流程。每项介绍列出用途、配置步骤及官方入口；实际可安装范围取决于你的平台、账号与权限。
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
@@ -58,10 +58,19 @@ export default function SkillsPage() {
                 查看全部插件
               </Link>
               <Link
-                href="#skill-list"
+                href="#skill-categories"
                 className="inline-flex h-11 items-center rounded-full border border-white/15 bg-white/5 px-6 text-sm font-semibold text-white backdrop-blur transition hover:bg-white/10"
               >
                 查看插件分类
+              </Link>
+            </div>
+            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm leading-6 text-slate-200">
+              <span className="w-full text-slate-300 sm:w-auto">还不确定要找哪一种工具？</span>
+              <Link href="/guides/chatgpt-plugins-install-and-use" className="font-medium text-white underline decoration-slate-500 underline-offset-4 hover:decoration-white">
+                了解插件选择与配置
+              </Link>
+              <Link href="/zh-hk/agents" className="font-medium text-white underline decoration-slate-500 underline-offset-4 hover:decoration-white">
+                浏览独立 AI Agent 产品目录 →
               </Link>
             </div>
           </div>
@@ -163,7 +172,7 @@ export default function SkillsPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+      <section id="skill-categories" className="mx-auto max-w-7xl scroll-mt-24 px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
         <SectionHeader
           eyebrow="插件分类"
           title="先选一个插件方向，再连接到真实工具"

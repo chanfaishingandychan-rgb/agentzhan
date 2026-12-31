@@ -81,6 +81,12 @@ export async function AgentMarketplacePage({ locale, searchParams }: { locale: A
             <div>
               <h1 className="max-w-4xl text-4xl font-semibold leading-[1.05] text-neutral-950 sm:text-6xl lg:text-7xl">{messages.title}</h1>
               <p className="mt-5 max-w-2xl text-base leading-7 text-neutral-600 sm:text-lg">{messages.intro}</p>
+              <p className="mt-4 max-w-2xl text-sm leading-6 text-neutral-600">
+                {messages.toolDirectoryHint}{" "}
+                <Link href="/skills#skill-categories" className="font-semibold text-emerald-800 underline decoration-emerald-300 underline-offset-4 hover:decoration-emerald-800">
+                  {messages.toolDirectoryLink}
+                </Link>
+              </p>
             </div>
             <Link href={submitPath} className="inline-flex h-12 w-fit items-center justify-center gap-2 rounded-lg bg-neutral-950 px-5 text-sm font-semibold text-white hover:bg-neutral-800">
               {messages.submit}<ArrowRight aria-hidden="true" className="h-4 w-4" />
