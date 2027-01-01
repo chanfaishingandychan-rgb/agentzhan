@@ -77,6 +77,30 @@ export function ReportWorkshop() {
 
       <section className="border-y border-slate-200 bg-white"><div className="mx-auto max-w-6xl px-5 py-10 sm:px-8"><p className="text-sm font-semibold text-emerald-800">02 / 服務流程</p><h2 className="mt-2 text-2xl font-semibold">由需求到交付，只需三步</h2><div className="mt-6 grid gap-4 sm:grid-cols-3">{[["01","告訴我們需求","選擇報表類型、週期和目前資料格式。"],["02","確認報價與交付","根據資料和工作量確認內容及收費，未確認不收費。"],["03","交付客製報表","可議定一次性、每日、每週或每月服務。"]].map(([num,title,description]) => <div className="rounded-xl border border-slate-200 p-5" key={num}><span className="text-sm font-semibold text-emerald-700">{num}</span><h3 className="mt-3 font-semibold">{title}</h3><p className="mt-2 text-sm leading-6 text-slate-600">{description}</p></div>)}</div></div></section>
 
+      <section className="border-b border-slate-200 bg-white">
+        <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8">
+          <p className="text-sm font-semibold text-emerald-800">詢價前先了解</p>
+          <h2 className="mt-2 text-2xl font-semibold">常見問題</h2>
+          <div className="mt-6 max-w-3xl divide-y divide-slate-200 border-y border-slate-200">
+            <details className="group py-4">
+              <summary className="cursor-pointer text-sm font-semibold text-slate-950">現在要上傳 Excel 或客戶資料嗎？</summary>
+              <p className="mt-3 text-sm leading-7 text-slate-600">不用。這個詢價表單沒有檔案上傳，只需概括描述報表需求；請勿填寫客戶、員工或公司機密資料。</p>
+            </details>
+            <details className="group py-4">
+              <summary className="cursor-pointer text-sm font-semibold text-slate-950">提交詢價後會即時收費嗎？</summary>
+              <p className="mt-3 text-sm leading-7 text-slate-600">不會。提交表單只是說明需求，不等於下單。服務內容與報價需另行確認。</p>
+            </details>
+            <details className="group py-4">
+              <summary className="cursor-pointer text-sm font-semibold text-slate-950">多久能收到報表？</summary>
+              <p className="mt-3 text-sm leading-7 text-slate-600">交付時間取決於資料狀態、報表範圍及更新頻率；詢價階段不承諾固定時限，需在確認需求時議定。</p>
+            </details>
+          </div>
+          <Link href="/guides/ai-office-daily-workflow" className="mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-emerald-800 hover:text-emerald-950">
+            想先自行整理？看免費 AI 辦公教程 <ArrowRight aria-hidden="true" className="h-4 w-4" />
+          </Link>
+        </div>
+      </section>
+
       <section id="inquiry" className="mx-auto grid max-w-6xl scroll-mt-20 gap-8 px-5 py-12 sm:px-8 lg:grid-cols-[.7fr_1.3fr]">
         <div><FileSpreadsheet className="h-9 w-9 text-emerald-800" /><p className="mt-4 text-sm font-semibold text-emerald-800">03 / 客製化詢價</p><h2 className="mt-2 text-3xl font-semibold">你想做甚麼報表？</h2><p className="mt-3 text-sm leading-7 text-slate-600">填寫基本需求，我們按實際工作量回覆報價。毋須上傳原始檔案，不需要付款，也請勿提交個人、客戶、員工或公司機密資料。</p></div>
         {receipt ? <div className="h-fit rounded-xl border border-emerald-200 bg-emerald-50 p-6" role="status"><CheckCircle2 className="h-7 w-7 text-emerald-700" /><h3 className="mt-2 font-semibold text-emerald-900">詢價已成功登記</h3><p className="mt-2 text-sm text-emerald-900">參考編號：{receipt}。我們會按需求使用你提供的電郵跟進。</p></div> :
