@@ -5,6 +5,11 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: "/submit",
+        destination: "/agents/submit",
+        permanent: true,
+      },
+      {
         source: "/novels/a-yu-yu-a-zhi",
         destination: "/novels/a-cheng-yu-a-zhi",
         permanent: true,
